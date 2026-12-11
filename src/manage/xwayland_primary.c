@@ -1,7 +1,7 @@
-#include "mango/manage/xwayland_primary.h"
+#include "hopewm/manage/xwayland_primary.h"
 
-#include "mango/common/server.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/common/server.h"
+#include "hopewm/manage/monitor.h"
 
 #ifdef XWAYLAND
 #include <stdlib.h>

@@ -1,32 +1,32 @@
 /*
  * See LICENSE file for copyright and license details.
  */
-#include "mango/animation/common.h"
-#include "mango/common/input-event-codes.h"
-#include "mango/common/log.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/config/error_nag.h"
-#include "mango/config/parse.h"
-#include "mango/config/watcher.h"
-#include "mango/dispatch/bind.h"
-#include "mango/draw/text-node.h"
-#include "mango/ext-protocol/ext-workspace.h"
-#include "mango/ext-protocol/foreign-toplevel.h"
-#include "mango/ext-protocol/hdr.h"
-#include "mango/ext-protocol/tearing.h"
-#include "mango/ext-protocol/text-input.h"
-#include "mango/ext-protocol/xdg-activation.h"
-#include "mango/ext-protocol/xdg-output.h"
-#include "mango/input/device.h"
-#include "mango/input/keyboard.h"
-#include "mango/input/pointer.h"
-#include "mango/input/tablet.h"
-#include "mango/input/trackpad.h"
-#include "mango/ipc/ipc.h"
-#include "mango/layout/arrange.h"
-#include "mango/manage/misc.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/animation/common.h"
+#include "hopewm/common/input-event-codes.h"
+#include "hopewm/common/log.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/config/error_nag.h"
+#include "hopewm/config/parse.h"
+#include "hopewm/config/watcher.h"
+#include "hopewm/dispatch/bind.h"
+#include "hopewm/draw/text-node.h"
+#include "hopewm/ext-protocol/ext-workspace.h"
+#include "hopewm/ext-protocol/foreign-toplevel.h"
+#include "hopewm/ext-protocol/hdr.h"
+#include "hopewm/ext-protocol/tearing.h"
+#include "hopewm/ext-protocol/text-input.h"
+#include "hopewm/ext-protocol/xdg-activation.h"
+#include "hopewm/ext-protocol/xdg-output.h"
+#include "hopewm/input/device.h"
+#include "hopewm/input/keyboard.h"
+#include "hopewm/input/pointer.h"
+#include "hopewm/input/tablet.h"
+#include "hopewm/input/trackpad.h"
+#include "hopewm/ipc/ipc.h"
+#include "hopewm/layout/arrange.h"
+#include "hopewm/manage/misc.h"
+#include "hopewm/manage/monitor.h"
 #include "wlr/util/box.h"
 #include <fcntl.h>
 #include <getopt.h>
@@ -321,7 +321,7 @@ void set_activation_env() {
 	const char *action = "import-environment";
 	char *cmd2 = string_printf("systemctl --user %s %s; "
 							   "systemctl --user --no-block start "
-							   "mango-session.target",
+							   "hopewm-session.target",
 							   action, env_keys);
 	if (!cmd2) {
 		mango_error(true, WLR_ERROR, "Failed to allocate command string");
@@ -352,9 +352,9 @@ void unset_activation_env(void) {
 	}
 
 	/* These are fired off asynchronously: doing them synchronously (blocking
-	 * on the child) deadlocks when mango itself belongs to the systemd user
-	 * session, because stopping graphical-session.target then waits for mango
-	 * to exit while mango waits for the command to finish. */
+	 * on the child) deadlocks when hopewm itself belongs to the systemd user
+	 * session, because stopping graphical-session.target then waits for hopewm
+	 * to exit while hopewm waits for the command to finish. */
 	char *cmd0 = string_printf(
 		"systemctl --user --no-block stop graphical-session.target");
 	if (!cmd0) {
@@ -424,7 +424,7 @@ void run(char *startup_cmd, int readiness_fd) {
 	}
 
 	/* Mark stdout as non-blocking to avoid people who does not close stdin
-	 * nor consumes it in their startup script getting mango frozen */
+	 * nor consumes it in their startup script getting hopewm frozen */
 	if (fd_set_nonblock(STDOUT_FILENO) < 0)
 		close(STDOUT_FILENO);
 
@@ -463,7 +463,7 @@ void run(char *startup_cmd, int readiness_fd) {
 }
 
 void setup(void) {
-	setenv("XDG_CURRENT_DESKTOP", "mango", 1);
+	setenv("XDG_CURRENT_DESKTOP", "hopewm", 1);
 	setenv("_JAVA_AWT_WM_NONREPARENTING", "1", 1);
 
 	parse_config();
@@ -948,7 +948,7 @@ int32_t main(int32_t argc, char *argv[]) {
 		} else if (c == 'd') {
 			server.cli_debug_log = true;
 		} else if (c == 'v') {
-			printf("mango " VERSION "\n");
+			printf("hopewm " VERSION "\n");
 			return EXIT_SUCCESS;
 		} else if (c == 'c') {
 			snprintf(server.cli_config_path, sizeof(server.cli_config_path),
@@ -982,10 +982,10 @@ int32_t main(int32_t argc, char *argv[]) {
 	cleanup();
 	return EXIT_SUCCESS;
 usage:
-	printf("Usage: mango [OPTIONS]\n"
+	printf("Usage: hopewm [OPTIONS]\n"
 		   "\n"
 		   "Options:\n"
-		   "  -v             Show mango version\n"
+		   "  -v             Show hopewm version\n"
 		   "  -d             Enable debug log\n"
 		   "  -c <file>      Use custom configuration file\n"
 		   "  -s <command>   Execute startup command\n"

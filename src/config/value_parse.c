@@ -1,5 +1,5 @@
-#include "mango/config/parse.h"
-#include "mango/config/preset.h"
+#include "hopewm/config/parse.h"
+#include "hopewm/config/preset.h"
 
 #include <ctype.h>
 #include <math.h>
@@ -9,10 +9,10 @@
 #include <string.h>
 #include <strings.h>
 
-#include "mango/common/log.h"
-#include "mango/common/server.h"
-#include "mango/input/pointer.h"
-#include "mango/manage/client.h"
+#include "hopewm/common/log.h"
+#include "hopewm/common/server.h"
+#include "hopewm/input/pointer.h"
+#include "hopewm/manage/client.h"
 
 // Helper function to trim whitespace from start and end of a string
 void trim_whitespace(char *str) {

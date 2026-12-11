@@ -1,8 +1,8 @@
-#include "mango/layout/tag_ratio.h"
-#include "mango/common/server.h"
-#include "mango/layout/layout.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/layout/tag_ratio.h"
+#include "hopewm/common/server.h"
+#include "hopewm/layout/layout.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
 #include <stdlib.h>
 
 struct TagRatioNode {

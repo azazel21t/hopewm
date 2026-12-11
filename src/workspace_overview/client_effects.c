@@ -1,11 +1,11 @@
-#include "mango/workspace_overview/client_effects.h"
+#include "hopewm/workspace_overview/client_effects.h"
 
 #ifdef MANGO_WORKSPACE_OVERVIEW_SCENEFX
 
-#include "mango/animation/client.h"
-#include "mango/common/util.h"
-#include "mango/config/parse.h"
-#include "mango/manage/client.h"
+#include "hopewm/animation/client.h"
+#include "hopewm/common/util.h"
+#include "hopewm/config/parse.h"
+#include "hopewm/manage/client.h"
 #include <math.h>
 #include <scenefx/types/wlr_scene.h>
 #include <stdlib.h>

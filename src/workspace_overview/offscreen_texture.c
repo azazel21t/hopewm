@@ -1,4 +1,4 @@
-#include "mango/workspace_overview/workspace_overview_internal.h"
+#include "hopewm/workspace_overview/workspace_overview_internal.h"
 #include <wlr/types/wlr_alpha_modifier_v1.h>
 
 struct wsov_surface_render_data {

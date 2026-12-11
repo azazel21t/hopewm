@@ -1,5 +1,5 @@
-#include "mango/input/seat.h"
-#include "mango/workspace_overview/workspace_overview_internal.h"
+#include "hopewm/input/seat.h"
+#include "hopewm/workspace_overview/workspace_overview_internal.h"
 
 double wsov_elapsed_ms(const struct timespec *start) {
 	struct timespec now;

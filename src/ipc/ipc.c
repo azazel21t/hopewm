@@ -1,14 +1,14 @@
-#include "mango/ipc/ipc.h"
-#include "mango/common/log.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/ext-protocol/ext-workspace.h"
-#include "mango/input/device.h"
-#include "mango/input/keyboard.h"
-#include "mango/layout/layout.h"
-#include "mango/manage/client.h"
-#include "mango/manage/layer.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/ipc/ipc.h"
+#include "hopewm/common/log.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/ext-protocol/ext-workspace.h"
+#include "hopewm/input/device.h"
+#include "hopewm/input/keyboard.h"
+#include "hopewm/layout/layout.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/layer.h"
+#include "hopewm/manage/monitor.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <libinput.h>
@@ -1379,7 +1379,7 @@ void ipc_init(struct wl_event_loop *loop) {
 	if (!xdg_runtime)
 		return;
 
-	snprintf(ipc_socket_path, sizeof(ipc_socket_path), "%s/mango-%d.sock",
+	snprintf(ipc_socket_path, sizeof(ipc_socket_path), "%s/hopewm-%d.sock",
 			 xdg_runtime, getpid());
 
 	ipc_socket_fd = socket(AF_UNIX, SOCK_STREAM, 0);

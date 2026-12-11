@@ -1,4 +1,4 @@
-#include "mango/workspace_overview/workspace_overview_internal.h"
+#include "hopewm/workspace_overview/workspace_overview_internal.h"
 
 typedef struct {
 	struct wsov_cell *cell;

@@ -1,7 +1,7 @@
-#include "mango/input/seat.h"
-#include "mango/common/server.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/input/seat.h"
+#include "hopewm/common/server.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
 #include <wlr/types/wlr_input_method_v2.h>
 #include <wlr/types/wlr_pointer_gestures_v1.h>
 #include <wlr/types/wlr_relative_pointer_v1.h>

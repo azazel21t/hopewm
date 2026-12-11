@@ -1,4 +1,4 @@
-#include "mango/workspace_overview/workspace_overview_internal.h"
+#include "hopewm/workspace_overview/workspace_overview_internal.h"
 
 float wsov_premultiplied(float component, float alpha) {
 	return component * alpha;

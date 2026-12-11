@@ -1,5 +1,5 @@
-#include "mango/config/internal.h"
-#include "mango/config/parse.h"
+#include "hopewm/config/internal.h"
+#include "hopewm/config/parse.h"
 
 #include <ctype.h>
 #include <stdbool.h>
@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "mango/common/log.h"
+#include "hopewm/common/log.h"
 
 typedef struct {
 	char name[256];

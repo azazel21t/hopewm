@@ -1,30 +1,30 @@
-#include "mango/dispatch/bind.h"
-#include "mango/animation/client.h"
-#include "mango/common/log.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/config/parse.h"
-#include "mango/draw/title-message-bar.h"
-#include "mango/ext-protocol/ext-workspace.h"
-#include "mango/ext-protocol/foreign-toplevel.h"
-#include "mango/ext-protocol/xdg-activation.h"
-#include "mango/input/device.h"
-#include "mango/input/keyboard.h"
-#include "mango/input/pointer.h"
-#include "mango/input/seat.h"
-#include "mango/ipc/ipc.h"
-#include "mango/layout/arrange.h"
-#include "mango/layout/dwindle.h"
-#include "mango/layout/layout.h"
-#include "mango/layout/overview.h"
-#include "mango/layout/scroll.h"
-#include "mango/layout/tag_ratio.h"
-#include "mango/manage/client.h"
-#include "mango/manage/misc.h"
-#include "mango/manage/monitor.h"
-#include "mango/manage/tab.h"
-#include "mango/overview/overview.h"
-#include "mango/workspace_overview/workspace_overview.h"
+#include "hopewm/dispatch/bind.h"
+#include "hopewm/animation/client.h"
+#include "hopewm/common/log.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/config/parse.h"
+#include "hopewm/draw/title-message-bar.h"
+#include "hopewm/ext-protocol/ext-workspace.h"
+#include "hopewm/ext-protocol/foreign-toplevel.h"
+#include "hopewm/ext-protocol/xdg-activation.h"
+#include "hopewm/input/device.h"
+#include "hopewm/input/keyboard.h"
+#include "hopewm/input/pointer.h"
+#include "hopewm/input/seat.h"
+#include "hopewm/ipc/ipc.h"
+#include "hopewm/layout/arrange.h"
+#include "hopewm/layout/dwindle.h"
+#include "hopewm/layout/layout.h"
+#include "hopewm/layout/overview.h"
+#include "hopewm/layout/scroll.h"
+#include "hopewm/layout/tag_ratio.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/misc.h"
+#include "hopewm/manage/monitor.h"
+#include "hopewm/manage/tab.h"
+#include "hopewm/overview/overview.h"
+#include "hopewm/workspace_overview/workspace_overview.h"
 #include <fcntl.h>
 #include <unistd.h>
 #include <wlr/backend.h>
@@ -1328,7 +1328,7 @@ int32_t spawn_shell(const Arg *arg) {
 		execlp("bash", "bash", "-c", arg->v, (char *)NULL);
 
 		mango_error(true, WLR_DEBUG,
-					"mango: failed to execute command '%s' with shell: %s\n",
+					"hopewm: failed to execute command '%s' with shell: %s\n",
 					(char *)arg->v, strerror(errno));
 		_exit(EXIT_FAILURE);
 	}
@@ -1351,14 +1351,14 @@ int32_t spawn(const Arg *arg) {
 
 		wordexp_t p;
 		if (wordexp(arg->v, &p, 0) != 0) {
-			mango_error(true, WLR_DEBUG, "mango: wordexp failed for '%s'\n",
+			mango_error(true, WLR_DEBUG, "hopewm: wordexp failed for '%s'\n",
 						(char *)arg->v);
 			_exit(EXIT_FAILURE);
 		}
 
 		execvp(p.we_wordv[0], p.we_wordv);
 
-		mango_error(true, WLR_DEBUG, "mango: execvp '%s' failed: %s\n",
+		mango_error(true, WLR_DEBUG, "hopewm: execvp '%s' failed: %s\n",
 					p.we_wordv[0], strerror(errno));
 		wordfree(&p);
 		_exit(EXIT_FAILURE);

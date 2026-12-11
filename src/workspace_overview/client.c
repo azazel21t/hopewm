@@ -1,4 +1,4 @@
-#include "mango/workspace_overview/workspace_overview_internal.h"
+#include "hopewm/workspace_overview/workspace_overview_internal.h"
 
 bool wsov_item_is_live(const struct wsov_cell *cell,
 					   const struct wsov_item *item) {

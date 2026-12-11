@@ -1,13 +1,13 @@
-#include "mango/config/internal.h"
-#include "mango/config/parse.h"
+#include "hopewm/config/internal.h"
+#include "hopewm/config/parse.h"
 
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include "mango/common/log.h"
-#include "mango/manage/client.h"
+#include "hopewm/common/log.h"
+#include "hopewm/manage/client.h"
 #include <wlr/types/wlr_keyboard.h>
 
 int compare_keybind_by_key_only(const void *a, const void *b) {

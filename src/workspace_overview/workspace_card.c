@@ -1,4 +1,4 @@
-#include "mango/workspace_overview/workspace_overview_internal.h"
+#include "hopewm/workspace_overview/workspace_overview_internal.h"
 
 bool wsov_scrolls_horizontally(void) {
 	return wsov.layout == WORKSPACE_OVERVIEW_SCROLL &&

@@ -1,11 +1,11 @@
 #undef _POSIX_C_SOURCE
 #define _XOPEN_SOURCE 700
-#include "mango/config/error_nag.h"
+#include "hopewm/config/error_nag.h"
 
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/config/error_store.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/config/error_store.h"
+#include "hopewm/manage/monitor.h"
 #include <fcntl.h>
 #include <limits.h>
 #include <stdio.h>
@@ -321,17 +321,17 @@ static void nag_spawn(void) {
 		if (server.selected_monitor && server.selected_monitor->wlr_output)
 			out = server.selected_monitor->wlr_output->name;
 		if (out && edit)
-			execlp("mangonag", "mangonag", "-o", out, "-t", "error", "-e",
+			execlp("hopenag", "hopenag", "-o", out, "-t", "error", "-e",
 				   "top", "-l", "-s", "Close", "-b", "Edit", edit,
 				   (char *)NULL);
 		else if (out)
-			execlp("mangonag", "mangonag", "-o", out, "-t", "error", "-e",
+			execlp("hopenag", "hopenag", "-o", out, "-t", "error", "-e",
 				   "top", "-l", "-s", "Close", (char *)NULL);
 		else if (edit)
-			execlp("mangonag", "mangonag", "-t", "error", "-e", "top", "-l",
+			execlp("hopenag", "hopenag", "-t", "error", "-e", "top", "-l",
 				   "-s", "Close", "-b", "Edit", edit, (char *)NULL);
 		else
-			execlp("mangonag", "mangonag", "-t", "error", "-e", "top", "-l",
+			execlp("hopenag", "hopenag", "-t", "error", "-e", "top", "-l",
 				   "-s", "Close", (char *)NULL);
 		_exit(127);
 	}

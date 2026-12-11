@@ -1,4 +1,4 @@
-#include "mango/common/scene_node.h"
+#include "hopewm/common/scene_node.h"
 #include <scenefx/types/wlr_scene.h>
 #include <stdlib.h>
 #include <wlr/util/box.h>

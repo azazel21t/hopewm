@@ -1,4 +1,4 @@
-#include "mango/config/preset.h"
+#include "hopewm/config/preset.h"
 
 /* Preset tag names (matching the tag_num_MAX configurable tags). */
 const char *tags[tag_num_MAX] = {

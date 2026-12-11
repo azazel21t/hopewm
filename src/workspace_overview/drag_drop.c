@@ -1,5 +1,5 @@
-#include "mango/manage/drag_drop.h"
-#include "mango/workspace_overview/workspace_overview_internal.h"
+#include "hopewm/manage/drag_drop.h"
+#include "hopewm/workspace_overview/workspace_overview_internal.h"
 
 bool wsov_create_drop_indicator(void) {
 	if (!wsov.root)

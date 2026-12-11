@@ -1,6 +1,6 @@
-#include "mango/config/internal.h"
-#include "mango/config/parse.h"
-#include "mango/config/preset.h"
+#include "hopewm/config/internal.h"
+#include "hopewm/config/parse.h"
+#include "hopewm/config/preset.h"
 
 #include <ctype.h>
 #include <stdbool.h>
@@ -9,12 +9,12 @@
 #include <string.h>
 #include <strings.h>
 
-#include "mango/common/input-event-codes.h"
-#include "mango/common/log.h"
-#include "mango/dispatch/bind.h"
-#include "mango/input/pointer.h"
-#include "mango/manage/client.h"
-#include "mango/switcher/switcher.h"
+#include "hopewm/common/input-event-codes.h"
+#include "hopewm/common/log.h"
+#include "hopewm/dispatch/bind.h"
+#include "hopewm/input/pointer.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/switcher/switcher.h"
 #include <wlr/types/wlr_keyboard.h>
 
 static struct xkb_keymap *reference_keymap_instance = NULL;

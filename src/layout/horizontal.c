@@ -1,9 +1,9 @@
-#include "mango/layout/horizontal.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
-#include "mango/manage/tab.h"
+#include "hopewm/layout/horizontal.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
+#include "hopewm/manage/tab.h"
 
 void tile(Monitor *m) {
 	int32_t i, n = 0, h, r, ie = server.enable_gaps, mw, my, ty;

@@ -1,5 +1,5 @@
-#include "mango/config/internal.h"
-#include "mango/config/parse.h"
+#include "hopewm/config/internal.h"
+#include "hopewm/config/parse.h"
 
 #include <ctype.h>
 #include <libgen.h>
@@ -10,28 +10,28 @@
 #include <string.h>
 #include <strings.h>
 
-#include "mango/animation/common.h"
-#include "mango/common/input-event-codes.h"
-#include "mango/common/log.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/config/error_nag.h"
-#include "mango/config/error_store.h"
-#include "mango/config/watcher.h"
-#include "mango/dispatch/bind.h"
-#include "mango/ext-protocol/hdr.h"
-#include "mango/input/device.h"
-#include "mango/input/keyboard.h"
-#include "mango/input/pointer.h"
-#include "mango/ipc/ipc.h"
-#include "mango/layout/arrange.h"
-#include "mango/layout/layout.h"
-#include "mango/manage/client.h"
-#include "mango/manage/layer.h"
-#include "mango/manage/misc.h"
-#include "mango/manage/monitor.h"
-#include "mango/manage/tab.h"
-#include "mango/switcher/switcher.h"
+#include "hopewm/animation/common.h"
+#include "hopewm/common/input-event-codes.h"
+#include "hopewm/common/log.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/config/error_nag.h"
+#include "hopewm/config/error_store.h"
+#include "hopewm/config/watcher.h"
+#include "hopewm/dispatch/bind.h"
+#include "hopewm/ext-protocol/hdr.h"
+#include "hopewm/input/device.h"
+#include "hopewm/input/keyboard.h"
+#include "hopewm/input/pointer.h"
+#include "hopewm/ipc/ipc.h"
+#include "hopewm/layout/arrange.h"
+#include "hopewm/layout/layout.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/layer.h"
+#include "hopewm/manage/misc.h"
+#include "hopewm/manage/monitor.h"
+#include "hopewm/manage/tab.h"
+#include "hopewm/switcher/switcher.h"
 #include <scenefx/types/wlr_scene.h>
 #include <unistd.h>
 #include <wlr/backend/libinput.h>
@@ -166,7 +166,7 @@ static bool resolve_config_path(const char *file_path, char *full_path,
 							"HOME environment variable not set.\n");
 				return false;
 			}
-			snprintf(full_path, size, "%s/.config/mango/%s", home, rel);
+			snprintf(full_path, size, "%s/.config/hopewm/%s", home, rel);
 		}
 	} else if (file_path[0] == '~' &&
 			   (file_path[1] == '/' || file_path[1] == '\0')) {
@@ -399,18 +399,18 @@ bool parse_config(void) {
 			config_error_store_end();
 			return false;
 		}
-		snprintf(filename, sizeof(filename), "%s/.config/mango/config.conf",
+		snprintf(filename, sizeof(filename), "%s/.config/hopewm/config.conf",
 				 homedir);
 		if (access(filename, F_OK) != 0) {
-			snprintf(filename, sizeof(filename), "%s/.config/mango/config.toml",
+			snprintf(filename, sizeof(filename), "%s/.config/hopewm/config.toml",
 					 homedir);
 		}
 
 		if (access(filename, F_OK) != 0) {
-			snprintf(filename, sizeof(filename), "%s/mango/config.conf",
+			snprintf(filename, sizeof(filename), "%s/hopewm/config.conf",
 					 SYSCONFDIR);
 			if (access(filename, F_OK) != 0) {
-				snprintf(filename, sizeof(filename), "%s/mango/config.toml",
+				snprintf(filename, sizeof(filename), "%s/hopewm/config.toml",
 						 SYSCONFDIR);
 			}
 		}

@@ -1,7 +1,7 @@
 #define _GNU_SOURCE
-#include "mango/common/log.h"
-#include "mango/common/util.h"
-#include "mango/config/error_store.h"
+#include "hopewm/common/log.h"
+#include "hopewm/common/util.h"
+#include "hopewm/config/error_store.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>

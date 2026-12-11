@@ -1,12 +1,12 @@
-#include "mango/ext-protocol/text-input.h"
-#include "mango/common/scene_node.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/input/device.h"
-#include "mango/input/keyboard.h"
-#include "mango/input/seat.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/ext-protocol/text-input.h"
+#include "hopewm/common/scene_node.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/input/device.h"
+#include "hopewm/input/keyboard.h"
+#include "hopewm/input/seat.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
 
 #include <assert.h>
 #include <wlr/types/wlr_compositor.h>

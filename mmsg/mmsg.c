@@ -7,7 +7,7 @@
 #include <sys/un.h>
 #include <unistd.h>
 
-#include "mango/common/log.h"
+#include "hopewm/common/log.h"
 
 static void usage(void) {
 	printf("Usage: mmsg <command> [args...]\n\n");
@@ -98,7 +98,7 @@ int main(int argc, char *argv[]) {
 	if (!socket_path) {
 		mango_error(false, WLR_ERROR,
 					"MANGO_INSTANCE_SIGNATURE is not set. Did you run "
-					"'mmsg' in mango?\n");
+					"'mmsg' in hopewm?\n");
 		return EXIT_FAILURE;
 	}
 

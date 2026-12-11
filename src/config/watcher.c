@@ -1,4 +1,4 @@
-#include "mango/config/watcher.h"
+#include "hopewm/config/watcher.h"
 
 #include <errno.h>
 #include <stdalign.h>
@@ -10,8 +10,8 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "mango/common/log.h"
-#include "mango/config/parse.h"
+#include "hopewm/common/log.h"
+#include "hopewm/config/parse.h"
 
 #if defined(__linux__)
 #define CONFIG_WATCH_INOTIFY 1

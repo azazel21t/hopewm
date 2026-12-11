@@ -1,8 +1,8 @@
-#include "mango/ext-protocol/xdg-activation.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/ipc/ipc.h"
-#include "mango/manage/client.h"
+#include "hopewm/ext-protocol/xdg-activation.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/ipc/ipc.h"
+#include "hopewm/manage/client.h"
 #include <stdlib.h>
 #include <wlr/types/wlr_compositor.h>
 

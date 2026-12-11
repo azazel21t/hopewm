@@ -1,10 +1,10 @@
-#include "mango/common/scene_node.h"
-#include "mango/common/server.h"
-#include "mango/draw/text-node.h"
-#include "mango/draw/title-message-bar.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
-#include "mango/switcher/switcher.h"
+#include "hopewm/common/scene_node.h"
+#include "hopewm/common/server.h"
+#include "hopewm/draw/text-node.h"
+#include "hopewm/draw/title-message-bar.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
+#include "hopewm/switcher/switcher.h"
 #include <glib.h>
 #include <scenefx/types/wlr_scene.h>
 #include <string.h>

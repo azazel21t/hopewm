@@ -1,9 +1,9 @@
 <div align="center">
-  <img src="assets/mango.svg" alt="Mango Logo" width="120"/>
+  <img src="assets/hopewm.svg" alt="Hope Logo" width="120"/>
 
-  <h1>Mango Wayland Compositor</h1>
+  <h1>Hope Wayland Compositor</h1>
 
-  <p>A fast, feature-rich Wayland compositor.</p>
+  <p>A fast, feature-rich Wayland compositor, based on <a href="https://github.com/DreamMaoMao/mangowc">MangoWC</a>.</p>
 
 <a href="https://github.com/mangowm/mango/stargazers"><img src="https://img.shields.io/github/stars/mangowm/mango?style=flat&color=orange" alt="Stars"/></a>
 <a href="https://github.com/mangowm/mango/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat" alt="License"/></a>

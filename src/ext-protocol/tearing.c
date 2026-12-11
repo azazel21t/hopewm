@@ -1,9 +1,9 @@
-#include "mango/ext-protocol/tearing.h"
-#include "mango/common/log.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/ext-protocol/tearing.h"
+#include "hopewm/common/log.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
 
 void handle_controller_set_hint(struct wl_listener *listener, void *data) {
 	struct tearing_controller *controller =

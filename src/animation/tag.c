@@ -1,12 +1,12 @@
-#include "mango/animation/tag.h"
-#include "mango/animation/client.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/layout/layout.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
-#include "mango/manage/tab.h"
-#include "mango/workspace_overview/workspace_overview.h"
+#include "hopewm/animation/tag.h"
+#include "hopewm/animation/client.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/layout/layout.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
+#include "hopewm/manage/tab.h"
+#include "hopewm/workspace_overview/workspace_overview.h"
 
 void set_tagin_animation(Monitor *m, Client *c) {
 	if (workspace_overview_is_active_on(m))

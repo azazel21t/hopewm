@@ -1,9 +1,9 @@
-#include "mango/layout/vertical.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
-#include "mango/manage/tab.h"
+#include "hopewm/layout/vertical.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
+#include "hopewm/manage/tab.h"
 
 void vertical_tile(Monitor *m) {
 	int32_t i, n = 0, w, r, ie = server.enable_gaps, mh, mx, tx;

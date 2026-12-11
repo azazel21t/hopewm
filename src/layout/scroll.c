@@ -1,9 +1,9 @@
-#include "mango/layout/scroll.h"
-#include "mango/common/server.h"
-#include "mango/common/util.h"
-#include "mango/layout/arrange.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/layout/scroll.h"
+#include "hopewm/common/server.h"
+#include "hopewm/common/util.h"
+#include "hopewm/layout/arrange.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
 
 /* Gets or creates the scroller state for a given tag of the specified monitor.
  */

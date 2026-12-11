@@ -1,10 +1,10 @@
-#include "mango/config/parse.h"
+#include "hopewm/config/parse.h"
 
 #include <stdlib.h>
 #include <string.h>
 
-#include "mango/common/log.h"
-#include "mango/common/server.h"
+#include "hopewm/common/log.h"
+#include "hopewm/common/server.h"
 
 void free_circle_layout(Config *config) {
 	if (config->circle_layout) {

@@ -1,10 +1,10 @@
-#include "mango/ext-protocol/hdr.h"
+#include "hopewm/ext-protocol/hdr.h"
 
 static uint32_t output_formats_8bit[10];
 static uint32_t output_formats_10bit[8];
-#include "mango/common/log.h"
-#include "mango/common/server.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/common/log.h"
+#include "hopewm/common/server.h"
+#include "hopewm/manage/monitor.h"
 
 bool output_set_render_format(Monitor *m, uint32_t candidates[], size_t count,
 							  struct wlr_output_state *state) {

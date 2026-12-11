@@ -1,9 +1,9 @@
-#include "mango/layout/overview.h"
-#include "mango/common/server.h"
-#include "mango/config/parse.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
-#include "mango/overview/overview.h"
+#include "hopewm/layout/overview.h"
+#include "hopewm/common/server.h"
+#include "hopewm/config/parse.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
+#include "hopewm/overview/overview.h"
 #include <math.h>
 #include <stdbool.h>
 

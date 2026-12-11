@@ -1,8 +1,8 @@
-#include "mango/ext-protocol/xdg-output.h"
-#include "mango/common/server.h"
-#include "mango/config/parse.h"
-#include "mango/manage/client.h"
-#include "mango/manage/monitor.h"
+#include "hopewm/ext-protocol/xdg-output.h"
+#include "hopewm/common/server.h"
+#include "hopewm/config/parse.h"
+#include "hopewm/manage/client.h"
+#include "hopewm/manage/monitor.h"
 #ifdef XWAYLAND
 #include <wlr/xwayland.h>
 #endif

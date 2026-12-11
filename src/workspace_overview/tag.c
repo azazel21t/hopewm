@@ -1,4 +1,4 @@
-#include "mango/workspace_overview/workspace_overview_internal.h"
+#include "hopewm/workspace_overview/workspace_overview_internal.h"
 
 uint32_t wsov_tag_bit(uint32_t tag) {
 	if (tag < 1 || tag > (uint32_t)config.tag_num)

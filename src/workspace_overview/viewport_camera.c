@@ -1,4 +1,4 @@
-#include "mango/workspace_overview/workspace_overview_internal.h"
+#include "hopewm/workspace_overview/workspace_overview_internal.h"
 
 struct wlr_box wsov_cell_layout_box(const struct wsov_cell *cell) {
 	if (!cell)
