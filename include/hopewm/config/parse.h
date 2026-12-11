@@ -528,6 +528,9 @@ typedef struct {
 	/* window effects */
 	int32_t bar;
 	int32_t blur;
+	int32_t adaptive_effects;
+	int32_t adaptive_battery;
+	float adaptive_load;
 	int32_t blur_layer;
 	int32_t blur_optimized;
 	int32_t blur_animations;

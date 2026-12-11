@@ -2,6 +2,7 @@
  * See LICENSE file for copyright and license details.
  */
 #include "hopewm/animation/common.h"
+#include "hopewm/adaptive/adaptive.h"
 #include "hopewm/bar/bar.h"
 #include "hopewm/common/input-event-codes.h"
 #include "hopewm/common/log.h"
@@ -473,6 +474,7 @@ void setup(void) {
 	}
 
 	bar_init();
+	adaptive_init();
 
 	set_env_without_display();
 
