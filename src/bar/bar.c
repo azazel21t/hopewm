@@ -81,10 +81,12 @@ static void bar_parse_color(const char *value, float out[4]) {
 }
 
 static void bar_trim(char *str) {
-	char *end;
-	while (isspace((unsigned char)*str))
-		str++;
-	end = str + strlen(str);
+	char *start = str;
+	while (isspace((unsigned char)*start))
+		start++;
+	if (start != str)
+		memmove(str, start, strlen(start) + 1);
+	char *end = str + strlen(str);
 	while (end > str && isspace((unsigned char)end[-1]))
 		end--;
 	*end = '\0';

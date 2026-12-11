@@ -473,8 +473,8 @@ void setup(void) {
 		config.log_level = WLR_DEBUG;
 	}
 
-	bar_init();
-	adaptive_init();
+	/* loads bar.conf; timers start later, once the display event loop exists */
+	bar_load_config();
 
 	set_env_without_display();
 
@@ -505,6 +505,9 @@ void setup(void) {
 	wl_display_set_global_filter(server.display, mango_global_filter, NULL);
 
 	server.event_loop = wl_display_get_event_loop(server.display);
+
+	bar_init();
+	adaptive_init();
 
 	ipc_init(server.event_loop);
 	config_watcher_init(server.event_loop);
