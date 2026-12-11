@@ -318,6 +318,8 @@ bool parse_option(Config *config, char *key, char *value, int line_number) {
 		config->blur_layer = atoi(value);
 	} else if (strcmp(key, "blur_optimized") == 0) {
 		config->blur_optimized = atoi(value);
+	} else if (strcmp(key, "blur_animations") == 0) {
+		config->blur_animations = atoi(value);
 	} else if (strcmp(key, "border_radius") == 0) {
 		config->border_radius = atoi(value);
 	} else if (strcmp(key, "blur_params_num_passes") == 0) {
@@ -2719,6 +2721,7 @@ void set_value_default() {
 	config.blur = 0;
 	config.blur_layer = 0;
 	config.blur_optimized = 1;
+	config.blur_animations = 0;
 	config.border_radius = 0;
 	config.blur_params.num_passes = 1;
 	config.blur_params.radius = 5;
@@ -3125,6 +3128,7 @@ void override_config(void) {
 	config.blur = CLAMP_INT(config.blur, 0, 1);
 	config.blur_layer = CLAMP_INT(config.blur_layer, 0, 1);
 	config.blur_optimized = CLAMP_INT(config.blur_optimized, 0, 1);
+	config.blur_animations = CLAMP_INT(config.blur_animations, 0, 1);
 	config.border_radius = CLAMP_INT(config.border_radius, 0, 100);
 	config.blur_params.num_passes =
 		CLAMP_INT(config.blur_params.num_passes, 0, 10);

@@ -5,6 +5,8 @@
 blur = 0
 blur_layer = 0
 blur_optimized = 1
+# skip backdrop blur while a window animates (big FPS win with blur on)
+blur_animations = 0
 blur_params_num_passes = 2
 blur_params_radius = 5
 blur_params_noise = 0.02

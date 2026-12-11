@@ -642,7 +642,12 @@ void client_draw_blur(Client *c, struct ivec2 clip_box) {
 	int32_t blur_width = 0;
 	int32_t blur_height = 0;
 
-	if (config.blur && !c->no_blur) {
+	// Re-rendering the backdrop blur on every animation frame is by far the
+	// most expensive blur path. With blur_animations=0 (default) the blur is
+	// skipped while the window animates and applied once at the final
+	// geometry instead.
+	if (config.blur && !c->no_blur &&
+	    (config.blur_animations || !c->animation.running)) {
 
 		if (client_is_ignore_output_clip(c)) {
 			blur_x = c->bw;
@@ -665,7 +670,10 @@ void client_draw_blur(Client *c, struct ivec2 clip_box) {
 
 		wlr_scene_node_set_enabled(&c->blur->node, true);
 		wlr_scene_node_set_position(&c->blur->node, blur_x, blur_y);
-		wlr_scene_blur_set_size(c->blur, blur_width, blur_height);
+		// Resizing the blur reallocates its backing textures; skip the
+		// call when the size did not change.
+		if (c->blur->width != blur_width || c->blur->height != blur_height)
+			wlr_scene_blur_set_size(c->blur, blur_width, blur_height);
 	} else {
 		wlr_scene_node_set_enabled(&c->blur->node, false);
 	}
