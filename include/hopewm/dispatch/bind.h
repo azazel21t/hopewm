@@ -67,7 +67,6 @@ int32_t toggle_floating(const Arg *arg);
 int32_t toggle_fullscreen(const Arg *arg);
 int32_t toggle_maximize_screen(const Arg *arg);
 int32_t toggle_gaps(const Arg *arg);
-int32_t toggle_bar(const Arg *arg);
 int32_t toggle_group_bar(const Arg *arg);
 int32_t tag_monitor(const Arg *arg);
 int32_t spawn(const Arg *arg);

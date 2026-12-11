@@ -15,7 +15,6 @@
 struct TagTabState;
 struct TagRatioState;
 struct wsov_state;
-struct HopewmBar;
 
 #define INSIDEMON(A)                                                           \
 	(A->geom.x >= A->mon->m.x && A->geom.y >= A->mon->m.y &&                   \
@@ -47,7 +46,6 @@ struct Monitor {
 	struct wl_event_source *skip_frame_timeout;
 	struct wlr_box m;		  /* monitor area, layout-relative */
 	struct wlr_box w;		  /* window area, layout-relative */
-	struct HopewmBar *bar;	  /* compositor status bar, may be NULL */
 	struct wl_list layers[4]; /* LayerSurface::link */
 	uint32_t seltags;
 	uint32_t tagset[2];
@@ -159,7 +157,6 @@ void handle_new_output(struct wl_listener *listener, void *data);
 void handle_output_destroy(struct wl_listener *listener, void *data);
 void monitor_close(Monitor *m);
 void set_selected_monitor(Monitor *m);
-void monitor_recompute_window_areas(void);
 void handle_output_request_state(struct wl_listener *listener, void *data);
 void create_output(struct wlr_backend *b, void *data);
 void handle_output_layout_change(struct wl_listener *listener, void *data);

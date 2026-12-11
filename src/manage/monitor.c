@@ -2,7 +2,6 @@
 #include "hopewm/animation/client.h"
 #include "hopewm/animation/common.h"
 #include "hopewm/animation/layer.h"
-#include "hopewm/bar/bar.h"
 #include "hopewm/common/log.h"
 #include "hopewm/common/server.h"
 #include "hopewm/common/util.h"
@@ -899,7 +898,6 @@ void handle_new_output(struct wl_listener *listener, void *data) {
 	}
 
 	handle_output_layout_change(NULL, NULL);
-	bar_create_for_monitor(m);
 
 	// Sets up the listeners.
 	LISTEN(&wlr_output->events.frame, &m->frame, handle_output_frame);
@@ -974,7 +972,6 @@ void handle_output_destroy(struct wl_listener *listener, void *data) {
 		m->special_dim_rect = NULL;
 	}
 	title_message_bar_finish(m);
-	bar_destroy_for_monitor(m);
 	if (m->skip_frame_timeout) {
 		monitor_stop_skip_frame_timer(m);
 		wl_event_source_remove(m->skip_frame_timeout);
@@ -996,17 +993,6 @@ void handle_output_destroy(struct wl_listener *listener, void *data) {
 
 void set_selected_monitor(Monitor *m) { server.selected_monitor = m; }
 
-void monitor_recompute_window_areas(void) {
-	Monitor *m;
-	wl_list_for_each(m, &server.monitors, link) {
-		if (!m->wlr_output->enabled)
-			continue;
-		wlr_output_layout_get_box(server.output_layout, m->wlr_output, &m->m);
-		m->w = m->m;
-		bar_adjust_window_area(m, &m->w);
-		arrange(m, false, false);
-	}
-}
 
 void monitor_close(Monitor *m) {
 	/* update selected_monitor if needed and
@@ -1182,7 +1168,6 @@ void handle_output_layout_change(struct wl_listener *listener, void *data) {
 		/* Get the effective monitor geometry to use for surfaces */
 		wlr_output_layout_get_box(server.output_layout, m->wlr_output, &m->m);
 		m->w = m->m;
-		bar_adjust_window_area(m, &m->w);
 		mon_pos_offsetx = m->m.x - oldx;
 		mon_pos_offsety = m->m.y - oldy;
 
@@ -1484,7 +1469,6 @@ void handle_output_frame(struct wl_listener *listener, void *data) {
 	if (workspace_overview_is_active())
 		workspace_overview_prepare_output_frame(m);
 
-	bar_update_monitor(m);
 
 	mango_scene_output_commit(m->scene_output, &m->pending);
 

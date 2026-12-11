@@ -526,7 +526,6 @@ typedef struct {
 	int32_t touch_enable_mouse_emulation;
 
 	/* window effects */
-	int32_t bar;
 	int32_t blur;
 	int32_t adaptive_effects;
 	int32_t adaptive_battery;

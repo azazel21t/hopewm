@@ -3,7 +3,6 @@
  */
 #include "hopewm/animation/common.h"
 #include "hopewm/adaptive/adaptive.h"
-#include "hopewm/bar/bar.h"
 #include "hopewm/common/input-event-codes.h"
 #include "hopewm/common/log.h"
 #include "hopewm/common/server.h"
@@ -473,8 +472,7 @@ void setup(void) {
 		config.log_level = WLR_DEBUG;
 	}
 
-	/* loads bar.conf; timers start later, once the display event loop exists */
-	bar_load_config();
+	
 
 	set_env_without_display();
 
@@ -506,7 +504,6 @@ void setup(void) {
 
 	server.event_loop = wl_display_get_event_loop(server.display);
 
-	bar_init();
 	adaptive_init();
 
 	ipc_init(server.event_loop);

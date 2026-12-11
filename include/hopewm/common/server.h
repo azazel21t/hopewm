@@ -21,7 +21,6 @@ enum {
 	LyrFloat,
 	LyrTop,
 	LyrFullscreen,
-	LyrBar,
 	LyrOverlay,
 	LyrSpecialDim,
 	LyrSpecialTile,
