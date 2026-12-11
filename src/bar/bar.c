@@ -247,13 +247,13 @@ void bar_create_for_monitor(Monitor *m) {
 	data.font_desc = bar_config.font_desc;
 
 	for (int32_t i = 0; i < config.tag_num && i < BAR_TAG_MAX; i++)
-		bar->tags[i] = mango_bar_decoration_create(m, GroupBar, false,
+		bar->tags[i] = mango_bar_decoration_create(NULL, GroupBar, false,
 												   bar->tree, data, 0, 0);
-	bar->title = mango_bar_decoration_create(m, GroupBar, false, bar->tree,
+	bar->title = mango_bar_decoration_create(NULL, GroupBar, false, bar->tree,
 											 data, 0, 0);
-	bar->layout = mango_bar_decoration_create(m, GroupBar, false, bar->tree,
+	bar->layout = mango_bar_decoration_create(NULL, GroupBar, false, bar->tree,
 											  data, 0, 0);
-	bar->clock = mango_bar_decoration_create(m, GroupBar, false, bar->tree,
+	bar->clock = mango_bar_decoration_create(NULL, GroupBar, false, bar->tree,
 											 data, 0, 0);
 	mango_bar_decoration_set_focus(bar->title, true);
 	m->bar = bar;
