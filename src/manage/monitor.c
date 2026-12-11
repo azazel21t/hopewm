@@ -1427,7 +1427,9 @@ void handle_output_frame(struct wl_listener *listener, void *data) {
 	resize_ignore_skip_frame = m->resize_ignore_skip_frame;
 	m->resize_ignore_skip_frame = false;
 
-	// Draws layers and fade-out effects.
+	// Draws layers and fade-out effects. Clients are only ticked from
+	// monitors that render them, so an animation on one output does not
+	// force frames on idle outputs.
 	for (i = 0; i < LENGTH(m->layers); i++) {
 		layer_list = &m->layers[i];
 		wl_list_for_each_safe(l, tmpl, layer_list, link) {
@@ -1435,14 +1437,17 @@ void handle_output_frame(struct wl_listener *listener, void *data) {
 		}
 	}
 	wl_list_for_each_safe(c, tmp, &server.fadeout_clients, fadeout_link) {
-		need_more_frames = client_draw_fadeout_frame(c) || need_more_frames;
+		if (!c->mon || c->mon == m)
+			need_more_frames = client_draw_fadeout_frame(c) || need_more_frames;
 	}
 
 	wl_list_for_each_safe(l, tmpl, &server.fadeout_layers, fadeout_link) {
-		need_more_frames = layer_draw_fadeout_frame(l) || need_more_frames;
+		if (!l->mon || l->mon == m)
+			need_more_frames = layer_draw_fadeout_frame(l) || need_more_frames;
 	}
 	wl_list_for_each(c, &server.clients, link) {
-		need_more_frames = client_draw_frame(c) || need_more_frames;
+		if (!c->mon || c->mon == m || client_is_rendered_on_mon(c, m))
+			need_more_frames = client_draw_frame(c) || need_more_frames;
 
 		if (!c->force_render && c->configure_serial &&
 			client_is_rendered_on_mon(c, m))
@@ -1470,9 +1475,16 @@ skip:
 	clock_gettime(CLOCK_MONOTONIC, &now);
 	wlr_scene_output_send_frame_done(m->scene_output, &now);
 
-	// If more frames are needed, ensure the next frame is scheduled.
+	// If more frames are needed, schedule this monitor: each output ticks
+	// its own animations and keeps itself scheduled. Modes with shared
+	// scene state (workspace overview) or interactive grabs still need
+	// every output refreshed.
 	if (need_more_frames && server.allow_frame_scheduling) {
-		request_fresh_all_monitors();
+		if (workspace_overview_is_active() || server.grab_client ||
+			server.gesture_drive_active)
+			request_fresh_all_monitors();
+		else
+			wlr_output_schedule_frame(m->wlr_output);
 	}
 }
 
