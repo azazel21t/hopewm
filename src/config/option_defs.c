@@ -119,6 +119,10 @@ static bool parse_animation_curve_value(AnimationCurve *curve,
 										const char *value) {
 	if (!curve || !value)
 		return false;
+	if (strcmp(value, "spring") == 0) {
+		curve->type = ANIMATION_CURVE_SPRING;
+		return true;
+	}
 	if (parse_named_easing(value, &curve->easing)) {
 		curve->type = ANIMATION_CURVE_NAMED;
 		return true;
@@ -316,6 +320,12 @@ bool parse_option(Config *config, char *key, char *value, int line_number) {
 		config->blur = atoi(value);
 	} else if (strcmp(key, "adaptive_effects") == 0) {
 		config->adaptive_effects = atoi(value);
+	} else if (strcmp(key, "animation_spring_stiffness") == 0) {
+		config->spring_stiffness = atof(value);
+	} else if (strcmp(key, "animation_spring_damping") == 0) {
+		config->spring_damping = atof(value);
+	} else if (strcmp(key, "physics_fling") == 0) {
+		config->physics_fling = atoi(value);
 	} else if (strcmp(key, "adaptive_battery") == 0) {
 		config->adaptive_battery = atoi(value);
 	} else if (strcmp(key, "adaptive_load") == 0) {
@@ -2776,6 +2786,11 @@ void set_value_default() {
 					 2.0 / 3.0, 1.0);
 	set_bezier_curve(&config.animation_curve_wsov_move, 0.26, 0.99, 0.26, 1.0);
 
+	/* peer physics defaults: slightly underdamped (zeta ~ 0.77) */
+	config.spring_stiffness = 170.0;
+	config.spring_damping = 20.0;
+	config.physics_fling = 1;
+
 	config.groupbardata.fg_color[0] = 0xc0 / 255.0f;
 	config.groupbardata.fg_color[1] = 0xca / 255.0f;
 	config.groupbardata.fg_color[2] = 0xf5 / 255.0f;
@@ -3136,6 +3151,9 @@ void override_config(void) {
 	config.smartgaps = CLAMP_INT(config.smartgaps, 0, 1);
 	config.blur = CLAMP_INT(config.blur, 0, 1);
 	config.adaptive_effects = CLAMP_INT(config.adaptive_effects, 0, 1);
+	config.spring_stiffness = CLAMP_FLOAT(config.spring_stiffness, 1, 1000);
+	config.spring_damping = CLAMP_FLOAT(config.spring_damping, 1, 200);
+	config.physics_fling = CLAMP_INT(config.physics_fling, 0, 1);
 	config.adaptive_battery = CLAMP_INT(config.adaptive_battery, 0, 1);
 	config.adaptive_load = CLAMP_FLOAT(config.adaptive_load, 0, 100);
 	config.blur_layer = CLAMP_INT(config.blur_layer, 0, 1);

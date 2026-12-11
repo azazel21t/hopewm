@@ -1440,14 +1440,73 @@ void client_animation_next_tick(Client *c) {
 	int32_t type = c->animation.action == NONE ? MOVE : c->animation.action;
 	double factor = find_animation_curve_at(animation_passed, type);
 
+	/* Peer physics: integrate a damped spring per axis instead of a fixed
+	 * curve, so windows overshoot/bounce and carry drag momentum (fling). */
+	bool spring_done = false;
+	double factor_x = factor;
+	double factor_y = factor;
+	if (animation_curve_is_spring(
+			animation_curve_for_type_shared(type)) &&
+		!c->animation.tagouting) {
+		uint32_t now_ms = timespec_to_ms(&now);
+		double dt;
+		if (!c->animation.spring_init) {
+			double dx = (double)(c->animation.current.x -
+								 c->animation.initial.x);
+			double dy = (double)(c->animation.current.y -
+								 c->animation.initial.y);
+			double dw = (double)(c->animation.current.width -
+								 c->animation.initial.width);
+			double dh = (double)(c->animation.current.height -
+								 c->animation.initial.height);
+			c->animation.spring_x = c->animation.spring_y =
+				c->animation.spring_s = 0.0;
+			c->animation.spring_vx = dx != 0.0
+										 ? CLAMP(c->animation.fling_vx / dx,
+												 -8.0, 8.0)
+										 : 0.0;
+			c->animation.spring_vy = dy != 0.0
+										 ? CLAMP(c->animation.fling_vy / dy,
+												 -8.0, 8.0)
+										 : 0.0;
+			c->animation.spring_vs = (dw != 0.0 || dh != 0.0) ? 0.0 : 1.0;
+			c->animation.spring_init = true;
+			c->animation.spring_last_tick = now_ms;
+			dt = 1.0 / 60.0;
+		} else {
+			dt = (double)(now_ms - c->animation.spring_last_tick) / 1000.0;
+			dt = CLAMP(dt, 0.001, 0.05);
+			c->animation.spring_last_tick = now_ms;
+		}
+		animation_spring_step(&c->animation.spring_x, &c->animation.spring_vx,
+							  dt);
+		animation_spring_step(&c->animation.spring_y, &c->animation.spring_vy,
+							  dt);
+		animation_spring_step(&c->animation.spring_s, &c->animation.spring_vs,
+							  dt);
+		factor_x = c->animation.spring_x;
+		factor_y = c->animation.spring_y;
+		factor = c->animation.spring_s;
+		spring_done = animation_spring_settled(c->animation.spring_x,
+											   c->animation.spring_vx) &&
+					  animation_spring_settled(c->animation.spring_y,
+											   c->animation.spring_vy) &&
+					  animation_spring_settled(c->animation.spring_s,
+											   c->animation.spring_vs);
+		/* hard cap so a misconfigured spring can't loop forever */
+		if (!spring_done &&
+			passed_time > (int32_t)(2 * c->animation.duration) + 1000)
+			spring_done = true;
+	}
+
 	int32_t width = c->animation.initial.width +
 					(c->current.width - c->animation.initial.width) * factor;
 	int32_t height = c->animation.initial.height +
 					 (c->current.height - c->animation.initial.height) * factor;
 	int32_t x = c->animation.initial.x +
-				(c->current.x - c->animation.initial.x) * factor;
+				(c->current.x - c->animation.initial.x) * factor_x;
 	int32_t y = c->animation.initial.y +
-				(c->current.y - c->animation.initial.y) * factor;
+				(c->current.y - c->animation.initial.y) * factor_y;
 
 	struct wlr_box box = {
 		.x = x,
@@ -1457,11 +1516,14 @@ void client_animation_next_tick(Client *c) {
 	};
 	client_set_animated_geometry(c, box, factor);
 
-	if (animation_passed >= 1.0) {
+	if (animation_passed >= 1.0 || spring_done) {
 		c->animation.action = MOVE;
 		c->animation.tagining = false;
 		c->animation.running = false;
 		c->animation.overining = false;
+		c->animation.spring_init = false;
+		c->animation.fling_vx = 0.0;
+		c->animation.fling_vy = 0.0;
 
 		if (c->animation.tagouting) {
 			c->animation.tagouting = false;
@@ -1673,6 +1735,21 @@ void client_commit(Client *c) {
 		c->animation.time_started = get_now_in_ms();
 		c->animation.running = true;
 		c->animation.should_animate = false;
+
+		/* Consume a pending drag-release fling: seed the spring with the
+		 * pointer's momentum so the window coasts into its tile. */
+		if (server.fling.pending && server.fling.c == c) {
+			int32_t ftype =
+				c->animation.action == NONE ? MOVE : c->animation.action;
+			if (animation_curve_is_spring(
+					animation_curve_for_type_shared(ftype)) &&
+				!c->animation.tagouting) {
+				c->animation.fling_vx = server.fling.vx;
+				c->animation.fling_vy = server.fling.vy;
+			}
+			server.fling.pending = false;
+			server.fling.c = NULL;
+		}
 	} else {
 		if (!c->animation.running) {
 			c->animation.current = c->geom;

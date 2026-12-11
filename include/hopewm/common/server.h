@@ -147,6 +147,15 @@ struct MangoServer {
 	MangoBarDecoration *group_bar_hover;
 	bool drop_to_group;
 
+	/* Peer physics: pointer velocity tracking + drag-release fling */
+	double pointer_vx, pointer_vy; /* px/s, low-pass filtered */
+	uint32_t pointer_last_motion_time;
+	struct {
+		bool pending;
+		Client *c;
+		double vx, vy;
+	} fling;
+
 	/* Outputs / monitors */
 	struct wlr_output_layout *output_layout;
 	struct wlr_box scene_geometry;

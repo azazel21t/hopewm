@@ -76,6 +76,7 @@ enum render_bit_depth {
 enum animation_curve_type {
 	ANIMATION_CURVE_BEZIER,
 	ANIMATION_CURVE_NAMED,
+	ANIMATION_CURVE_SPRING,
 };
 
 enum animation_easing {
@@ -391,6 +392,11 @@ typedef struct {
 	AnimationCurve animation_curve_wsov_open;
 	AnimationCurve animation_curve_wsov_close;
 	AnimationCurve animation_curve_wsov_move;
+
+	/* peer physics: damped spring solver + drag fling */
+	double spring_stiffness;
+	double spring_damping;
+	int32_t physics_fling;
 
 	int32_t scroller_structs;
 	float scroller_default_proportion;

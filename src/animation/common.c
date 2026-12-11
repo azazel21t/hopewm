@@ -222,6 +222,26 @@ void handle_snapshot_meta_destroy(struct wl_listener *listener, void *data) {
 	wl_list_remove(&meta->destroy.link);
 	free(meta);
 }
+const AnimationCurve *animation_curve_for_type_shared(int32_t type);
+const AnimationCurve *animation_curve_for_type_shared(int32_t type) {
+	return animation_curve_for_type(type);
+}
+bool animation_curve_is_spring(const AnimationCurve *curve) {
+	return curve && curve->type == ANIMATION_CURVE_SPRING;
+}
+
+double animation_spring_step(double *pos, double *vel, double dt) {
+	double force = -config.spring_stiffness * (*pos - 1.0) -
+				   config.spring_damping * (*vel);
+	*vel += force * dt;
+	*pos += *vel * dt;
+	return *pos;
+}
+
+bool animation_spring_settled(double pos, double vel) {
+	return fabs(pos - 1.0) < 0.001 && fabs(vel) < 0.02;
+}
+
 double find_animation_curve_at(double t, int32_t type) {
 	return animation_curve_ease(animation_curve_for_type(type), t);
 }

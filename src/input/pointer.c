@@ -1219,6 +1219,13 @@ void pointer_end_grab_client(bool follow_pointer) {
 	server.grab_client = NULL;
 	server.grab_button = 0;
 	server.start_drag_window = false;
+	/* Fling: hand the pointer's momentum to the window's next animation */
+	if (config.physics_fling && !border_resize) {
+		server.fling.pending = true;
+		server.fling.c = gc;
+		server.fling.vx = server.pointer_vx;
+		server.fling.vy = server.pointer_vy;
+	}
 	if (gc->drag_to_tile && config.drag_tile_to_tile) {
 		client_drag_place_tile(gc);
 		gc->float_geom = gc->drag_tile_float_backup_geom;
@@ -1345,6 +1352,21 @@ void pointer_process_motion(uint32_t time, struct wlr_input_device *device,
 			dy = MANGO_MIN(MANGO_MAX(server.cursor->y + dy, min_y), max_y) -
 				 server.cursor->y;
 		}
+
+		/* Peer physics: low-pass filter the pointer velocity (px/s). The
+		 * synthetic internal call passes time=0 and is skipped. */
+		if (server.pointer_last_motion_time &&
+			time > server.pointer_last_motion_time) {
+			double mdt = (double)(time - server.pointer_last_motion_time) /
+						 1000.0;
+			if (mdt >= 0.001) {
+				server.pointer_vx =
+					0.7 * server.pointer_vx + 0.3 * (dx / mdt);
+				server.pointer_vy =
+					0.7 * server.pointer_vy + 0.3 * (dy / mdt);
+			}
+		}
+		server.pointer_last_motion_time = time;
 
 		wlr_cursor_move(server.cursor, device, dx, dy);
 		pointer_cursor_activity();

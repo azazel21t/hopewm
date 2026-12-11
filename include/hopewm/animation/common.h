@@ -35,6 +35,14 @@ struct mango_animation {
 	struct wlr_box initial;
 	struct wlr_box current;
 	int32_t action;
+
+	/* damped-spring state (progress toward 1, velocity in progress/s) */
+	bool spring_init;
+	double spring_x, spring_y, spring_s;
+	double spring_vx, spring_vy, spring_vs;
+	/* fling velocity (px/s) seeded from a drag release, consumed once */
+	double fling_vx, fling_vy;
+	uint32_t spring_last_tick;
 };
 
 struct mango_opacity_animation {
@@ -79,6 +87,10 @@ uint32_t animation_curve_duration_ms(const AnimationCurve *curve,
 uint32_t animation_duration_for_type(int32_t type, uint32_t fallback_ms);
 void handle_snapshot_meta_destroy(struct wl_listener *listener, void *data);
 double find_animation_curve_at(double t, int32_t type);
+bool animation_curve_is_spring(const AnimationCurve *curve);
+const AnimationCurve *animation_curve_for_type_shared(int32_t type);
+double animation_spring_step(double *pos, double *vel, double dt);
+bool animation_spring_settled(double pos, double vel);
 
 bool scene_node_snapshot(struct wlr_scene_node *node, int32_t lx, int32_t ly,
 						 struct wlr_scene_tree *snapshot_tree);
