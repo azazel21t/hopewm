@@ -314,6 +314,8 @@ bool parse_option(Config *config, char *key, char *value, int line_number) {
 		config->view_current_to_back = atoi(value);
 	} else if (strcmp(key, "blur") == 0) {
 		config->blur = atoi(value);
+	} else if (strcmp(key, "bar") == 0) {
+		config->bar = atoi(value);
 	} else if (strcmp(key, "blur_layer") == 0) {
 		config->blur_layer = atoi(value);
 	} else if (strcmp(key, "blur_optimized") == 0) {
@@ -2719,6 +2721,7 @@ void set_value_default() {
 	config.trackpad_send_events_mode = LIBINPUT_CONFIG_SEND_EVENTS_ENABLED;
 
 	config.blur = 0;
+	config.bar = 1;
 	config.blur_layer = 0;
 	config.blur_optimized = 1;
 	config.blur_animations = 0;
@@ -3126,6 +3129,7 @@ void override_config(void) {
 		CLAMP_INT(config.group_bar_button_margin, 0, 50);
 	config.smartgaps = CLAMP_INT(config.smartgaps, 0, 1);
 	config.blur = CLAMP_INT(config.blur, 0, 1);
+	config.bar = CLAMP_INT(config.bar, 0, 1);
 	config.blur_layer = CLAMP_INT(config.blur_layer, 0, 1);
 	config.blur_optimized = CLAMP_INT(config.blur_optimized, 0, 1);
 	config.blur_animations = CLAMP_INT(config.blur_animations, 0, 1);

@@ -2,6 +2,7 @@
 
 # More option see https://github.com/DreamMaoMao/mangowc/wiki/
 # Window effect
+bar = 1
 blur = 0
 blur_layer = 0
 blur_optimized = 1

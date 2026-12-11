@@ -2,6 +2,7 @@
  * See LICENSE file for copyright and license details.
  */
 #include "hopewm/animation/common.h"
+#include "hopewm/bar/bar.h"
 #include "hopewm/common/input-event-codes.h"
 #include "hopewm/common/log.h"
 #include "hopewm/common/server.h"
@@ -470,6 +471,8 @@ void setup(void) {
 	if (server.cli_debug_log) {
 		config.log_level = WLR_DEBUG;
 	}
+
+	bar_init();
 
 	set_env_without_display();
 

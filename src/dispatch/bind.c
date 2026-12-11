@@ -1,5 +1,6 @@
 #include "hopewm/dispatch/bind.h"
 #include "hopewm/animation/client.h"
+#include "hopewm/bar/bar.h"
 #include "hopewm/common/log.h"
 #include "hopewm/common/server.h"
 #include "hopewm/common/util.h"
@@ -1904,6 +1905,11 @@ int32_t toggle_gaps(const Arg *arg) {
 
 	server.enable_gaps ^= 1;
 	arrange(server.selected_monitor, false, false);
+	return 0;
+}
+
+int32_t toggle_bar(const Arg *arg) {
+	bar_toggle_visible();
 	return 0;
 }
 
