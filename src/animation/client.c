@@ -1469,7 +1469,17 @@ void client_animation_next_tick(Client *c) {
 										 ? CLAMP(c->animation.fling_vy / dy,
 												 -8.0, 8.0)
 										 : 0.0;
-			c->animation.spring_vs = (dw != 0.0 || dh != 0.0) ? 0.0 : 1.0;
+			if (type == MOVE) {
+				/* Terminals reflow their prompt on every size change;
+				 * spring the position only and snap the size to its
+				 * target so a resize release is a single resize. */
+				c->animation.spring_s = 1.0;
+				c->animation.spring_vs = 0.0;
+			} else {
+				c->animation.spring_s =
+					(dw != 0.0 || dh != 0.0) ? 0.0 : 1.0;
+				c->animation.spring_vs = 0.0;
+			}
 			c->animation.spring_init = true;
 			c->animation.spring_last_tick = now_ms;
 			dt = 1.0 / 60.0;
@@ -1482,8 +1492,9 @@ void client_animation_next_tick(Client *c) {
 							  dt);
 		animation_spring_step(&c->animation.spring_y, &c->animation.spring_vy,
 							  dt);
-		animation_spring_step(&c->animation.spring_s, &c->animation.spring_vs,
-							  dt);
+		if (type != MOVE)
+			animation_spring_step(&c->animation.spring_s,
+								  &c->animation.spring_vs, dt);
 		factor_x = c->animation.spring_x;
 		factor_y = c->animation.spring_y;
 		factor = c->animation.spring_s;
