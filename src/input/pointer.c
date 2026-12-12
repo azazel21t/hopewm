@@ -1459,7 +1459,15 @@ void pointer_process_motion(uint32_t time, struct wlr_input_device *device,
 			}
 			return;
 		} else {
-			resize_tile_client(server.grab_client, true, 0, 0);
+			/* Throttle tiled drag-resize to once per output frame: every
+			 * resize() sends an xdg configure, and terminals reflow their
+			 * grid per configure (duplicated prompt redraws at high
+			 * pointer report rates). Same gating as the floating path. */
+			Monitor *m = server.grab_client->mon;
+			if (m && m->last_resize_frame != m->frame_serial) {
+				m->last_resize_frame = m->frame_serial;
+				resize_tile_client(server.grab_client, true, 0, 0);
+			}
 			return;
 		}
 	}
