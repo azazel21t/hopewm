@@ -1,145 +1,79 @@
 <div align="center">
   <img src="assets/hopewm.svg" alt="Hope Logo" width="120"/>
 
-  <h1>Hope Wayland Compositor</h1>
+  <h1>hopewm</h1>
 
-  <p>A fast, feature-rich Wayland compositor, based on <a href="https://github.com/DreamMaoMao/mangowc">MangoWC</a>.</p>
+  <p>A spring-physics Wayland compositor, built on <a href="https://github.com/DreamMaoMao/mangowc">MangoWC</a>.</p>
 
-<a href="https://github.com/mangowm/mango/stargazers"><img src="https://img.shields.io/github/stars/mangowm/mango?style=flat&color=orange" alt="Stars"/></a>
-<a href="https://github.com/mangowm/mango/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat" alt="License"/></a>
-<a href="https://repology.org/project/mangowm/versions"><img src="https://repology.org/badge/tiny-repos/mangowm.svg" alt="Packaged in"/></a>
-<a href="https://discord.gg/CPjbDxesh5"><img src="https://img.shields.io/discord/1430889676264177687?style=flat&logo=discord&label=discord" alt="Discord"/></a>
+<a href="https://github.com/azazel21t/hopewm/stargazers"><img src="https://img.shields.io/github/stars/azazel21t/hopewm?style=flat&color=orange" alt="Stars"/></a>
+<a href="https://github.com/azazel21t/hopewm/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat" alt="License"/></a>
+<img src="https://img.shields.io/badge/version-0.20.0-purple?style=flat" alt="Version"/>
 
 </div>
 
 ---
 
-https://github.com/user-attachments/assets/bb83004a-0563-4b48-ad89-6461a9b78b1f
+## What makes hopewm different
 
-https://github.com/user-attachments/assets/0e480a7d-b0c3-459c-97d2-96aabd58667c
+hopewm started as a debloated MangoWC and grew its own identity:
 
+- **Peer physics** — window motion is driven by a real damped-spring solver,
+  not fixed easing curves. Windows overshoot and settle naturally, and every
+  window's motion is independent, so relayouts feel alive instead of uniform.
+- **Fling** — throw a floating window and it coasts into its tile with the
+  pointer's momentum.
+- **Dwindle by default** — Hyprland-style binary tree tiling with smart
+  splitting, per-tag state, and manual split controls.
+- **Adaptive effects** — blur and shadows degrade gracefully under load or on
+  battery, and freed heap is returned to the OS continuously.
+- **Fast paths everywhere** — per-output frame scheduling, per-frame resize
+  throttling, and a drag input path with zero scene-graph picks.
 
+Everything that made MangoWC good is still here: tags instead of workspaces,
+excellent XWayland support (scaling without blur), scroller and grid layouts,
+workspace overview, and a rich IPC.
 
-> See all layouts in action at [mangowm.github.io](https://mangowm.github.io/)
-
-## Why Mango?
-
-- **Lightweight & fast** — no functionality compromised
-- **Excellent xwayland support** — run X11 apps without friction(Supports scale without blurring)
-- **Tags, not workspaces** — each tag maintains its own independent window layout
-- **Smooth animations** — window open/move/close, tag transitions, layer surfaces
-- **Flexible layouts** — scroller, vertical-scroller, master-stack, monocle, dwindle and more
-- **Rich window states** — swallow, group, minimize, maximize, global, overlay, fakefullscreen
-- **Window effects** — blur, shadow, corner radius, opacity (via scenefx)
-- **Excellent input method support** — text-input v2/v3
-- **Powerful scratchpad** — sway-style scratchpad, special workspace and named-scratchpad support
-- **label jump overview** — see all windows at a glance with easymotion jump label.
-- **draggable workspace overview** — inspect only non-empty tags and drag windows between them.
-- **Gnome-style application switcher** — quick switching between apps
-- **IPC** — send/receive messages from external programs
-- **Hot-reload config** — no restart needed for keybinding changes
-- **Zero flickering** — every frame is correct
-
-## Vision
-
-**Stability first.** After months of testing, Mango is solid enough for daily use. Breaking changes will be minimal.
-
-**Practicality over novelty.** Features get added when they genuinely improve daily workflows — not for the sake of completeness.
-
-**Focused scope.** Niche requests are evaluated by community interest. Significant upvotes move things forward.
-
-## AI Policy
-
-- **Pull requests:** AI may be used to assist in preparing a pull request (PR), but direct AI-generated PRs are not accepted. Contributors must clearly understand what the code does, whether the implementation is reasonable and rigorous, whether it wastes resources, and whether the implementation is sufficiently convergent rather than scattered.
-
-- **Bug reports:** Using AI to report bugs is acceptable. AI-provided information may serve as reference material, which is preferable to reports that provide no reference information.
-
-## Installation
-
-[![Packaging status](https://repology.org/badge/vertical-allrepos/mangowm.svg)](https://repology.org/project/mangowm/versions)
-
-### Arch Linux
+## Build
 
 ```bash
-yay -S mangowm-git
-```
-#### use my config
-- install dependencies
-```
-yay -S rofi foot xdg-desktop-portal-wlr swaybg waybar wl-clip-persist cliphist wl-clipboard wlsunset xfce-polkit swaync pamixer wlr-dpms sway-audio-idle-inhibit-git swayidle dimland-git brightnessctl swayosd wlr-randr grim slurp satty swaylock-effects-git wlogout sox
-```
-- clone config
-```
-git clone https://github.com/DreamMaoMao/mango-config.git ~/.config/mango
+git clone https://github.com/azazel21t/hopewm
+cd hopewm
+meson setup build --buildtype=release
+ninja -C build
+sudo ninja -C build install
 ```
 
-### Other distributions
+Dependencies follow MangoWC's (wlroots 0.20, scenefx). Note: wlroots 0.20
+requires GBM, so on NVIDIA GPUs you need the open `nouveau` driver or a
+GBM-capable proprietary driver (495+).
 
-See the [Installation Guide](https://mangowm.github.io/docs/wm/installation) for Fedora, Gentoo, Guix, NixOS, openSUSE, PikaOS, AerynOS, and building from source.
+## Configuration
 
-## Documentation
+Copy `assets/config.conf` to `~/.config/hopewm/config.conf`. Highlights:
 
-- **[mangowm.github.io](https://mangowm.github.io/)** — website docs with configuration reference, keybindings, layouts, IPC, and more
-- **[GitHub Wiki](https://github.com/mangowm/mango/wiki/)** — community-maintained wiki
+```conf
+animation_curve_move=spring      # spring physics for window motion
+animation_curve_open=spring      # spring physics for open pop
+animation_spring_stiffness=170   # higher = snappier
+animation_spring_damping=20      # lower = bouncier (zeta ~ 0.77 default)
+physics_fling=1                  # drag-release momentum
+dwindle_smart_split=1            # split axis follows window shape
+adaptive_effects=1               # auto-degrade blur/shadows under pressure
+blur=1                           # scenefx blur
+```
 
-## Community
+## Lineage
 
-Join us on **[Discord](https://discord.gg/CPjbDxesh5)**
+hopewm is a fork of [MangoWC](https://github.com/DreamMaoMao/mangowc) by
+DreamMaoMao — nearly all of the compositor's foundation is their work, and the
+full history is preserved here on purpose. Please support upstream, and if you
+find hopewm useful, [star MangoWC](https://github.com/DreamMaoMao/mangowc)
+too.
 
-## Acknowledgements
+Licensed under [GPL-3.0](LICENSE), as MangoWC is.
 
-- [wlroots](https://gitlab.freedesktop.org/wlroots/wlroots) — Wayland protocol implementation
-- [dwl](https://codeberg.org/dwl/dwl) — the foundation Mango builds on
-- [scenefx](https://github.com/wlrfx/scenefx) — window effects library
-- [owl](https://github.com/dqrk0jeste/owl) — animation groundwork
-- [sway](https://github.com/swaywm/sway) — protocol reference
+## AI attribution
 
-## Sponsor
-
-If Mango makes your desktop better, consider supporting its development.
-
-Thanks to everyone who has sponsored this project:
-
-<table>
-  <tr>
-    <!-- add new sponsors here: copy the <td>...</td> block below -->
-    <td align="center">
-      <a href="https://github.com/dl09r">
-        <img src="https://unavatar.io/github/dl09r" width="48" style="border-radius:50%"/><br/>
-        <sub>dl09r</sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/tonybanters">
-        <img src="https://unavatar.io/github/tonybanters" width="48" style="border-radius:50%"/><br/>
-        <sub>tonybanters</sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/vinthara">
-        <img src="https://unavatar.io/github/vinthara" width="48" style="border-radius:50%"/><br/>
-        <sub>vinthara</sub>
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/stepbrobd">
-        <img src="https://unavatar.io/github/stepbrobd" width="48" style="border-radius:50%"/><br/>
-        <sub>stepbrobd</sub>
-      </a>
-    </td>
-  </tr>
-</table>
-
-Crypto donations accepted:
-
-<table>
-  <tr>
-    <td valign="middle">
-      <strong>Network:</strong> BEP20 (BSC)<br/>
-      <strong>Address:</strong> <code>0xf9cda472f2556671d2504afc4c35340ec5615da1</code>
-    </td>
-    <td valign="middle">
-      <img width="120" alt="sponsor QR" src="assets/crypto_sponserme_qrcode.png" />
-    </td>
-  </tr>
-</table>
+hopewm's initial development (v0.20.0) was co-developed with **Mistral Vibe**,
+Mistral AI's coding agent, working under azazel21t's direction. All commit
+authorship belongs to the directing developer.
