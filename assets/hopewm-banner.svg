@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+	<defs>
+		<linearGradient id="spring" x1="0" y1="0" x2="1" y2="0">
+			<stop offset="0" stop-color="#FFBA1D"/>
+			<stop offset="0.55" stop-color="#FF9D2E"/>
+			<stop offset="1" stop-color="#91C73C"/>
+		</linearGradient>
+	</defs>
+
+	<rect width="1200" height="320" rx="64" fill="#171A20"/>
+
+	<!-- wordmark -->
+	<text x="96" y="178" font-family="-apple-system, 'Segoe UI', 'Noto Sans', sans-serif"
+		  font-size="104" font-weight="700" fill="#F2F4F8" letter-spacing="1">hopewm</text>
+	<text x="98" y="238" font-family="-apple-system, 'Segoe UI', 'Noto Sans', sans-serif"
+		  font-size="34" font-weight="400" fill="#8B93A5">a spring-physics wayland compositor</text>
+
+	<!-- damped spring curve, settling toward the wordmark baseline -->
+	<path fill="none" stroke="url(#spring)" stroke-width="18"
+		  stroke-linecap="round" stroke-linejoin="round"
+		  d="M 700 232
+			 C 790 232, 826 106, 884 106
+			 C 928 106, 946 178, 996 178
+			 C 1042 178, 1056 148, 1096 148
+			 C 1128 148, 1134 156, 1152 156"/>
+
+	<circle cx="700" cy="232" r="14" fill="#FFCE3E"/>
+</svg>

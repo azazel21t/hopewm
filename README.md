@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/hopewm.svg" alt="Hope Logo" width="120"/>
+  <img src="assets/hopewm-banner.svg" alt="hopewm — a spring-physics wayland compositor" width="720"/>
 
   <h1>hopewm</h1>
 
