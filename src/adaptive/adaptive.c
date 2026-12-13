@@ -5,6 +5,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#if defined(__GLIBC__)
+#include <malloc.h>
+#define HAVE_MALLOC_TRIM 1
+#endif
 
 #include "hopewm/animation/common.h"
 #include "hopewm/common/log.h"
@@ -104,14 +108,17 @@ static int adaptive_tick(void *data) {
 		}
 		adaptive_apply(pressure);
 	}
+#if defined(HAVE_MALLOC_TRIM)
+	/* Give freed heap (close-animation snapshots, scene buffer churn)
+	 * back to the OS instead of letting glibc hold it. */
+	malloc_trim(0);
+#endif
 	if (adaptive_timer)
 		wl_event_source_timer_update(adaptive_timer, 5000);
 	return 0;
 }
 
 void adaptive_init(void) {
-	if (!config.adaptive_effects)
-		return;
 	struct wl_event_loop *loop = wl_display_get_event_loop(server.display);
 	adaptive_timer = wl_event_loop_add_timer(loop, adaptive_tick, NULL);
 	if (adaptive_timer)
