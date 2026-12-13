@@ -1379,43 +1379,57 @@ void pointer_process_motion(uint32_t time, struct wlr_input_device *device,
 			printstatus(IPC_WATCH_MONITOR | IPC_WATCH_ALL_MONITORS);
 	}
 
-	/* Find the client under the pointer and send the event along. */
-	node_at_point(server.cursor->x, server.cursor->y, &surface, &c, NULL, &bar,
-				  &sx, &sy);
-	Monitor *drop_monitor =
-		monitor_at_point(server.cursor->x, server.cursor->y);
-	bool wsov_drop_target =
-		move_grab_active && workspace_overview_is_active_on(drop_monitor);
-	if (wsov_drop_target)
-		pointer_focus(NULL, NULL, 0, 0, time);
+	/* While a move/resize grab owns the pointer, the scene pick below only
+	 * feeds focus and hover decisions that cannot run anyway. Skip it: a
+	 * full multi-layer tree walk per motion event is pure waste at high
+	 * pointer report rates. */
+	bool grab_active = server.cursor_mode == CurMove ||
+					   server.cursor_mode == CurResize;
 
-	/* While a grab owns the pointer the bar under it is not really hovered. */
-	if (server.cursor_mode != CurMove && server.cursor_mode != CurResize) {
-		MangoBarDecoration *hover = NULL;
-		if (bar) {
-			double lx = server.cursor->x - bar->scene->node.x;
-			double ly = server.cursor->y - bar->scene->node.y;
-			if (mango_bar_decoration_close_contains(bar, lx, ly))
-				hover = bar;
-		}
-		if (server.group_bar_hover != hover) {
-			if (server.group_bar_hover)
-				mango_bar_decoration_set_close_hover(server.group_bar_hover,
-													 false);
-			if (hover)
-				mango_bar_decoration_set_close_hover(hover, true);
-			server.group_bar_hover = hover;
-		}
+	bool wsov_drop_target = false;
+	if (grab_active) {
+		Monitor *drop_mon =
+			monitor_at_point(server.cursor->x, server.cursor->y);
+		wsov_drop_target =
+			move_grab_active && workspace_overview_is_active_on(drop_mon);
+		if (wsov_drop_target)
+			pointer_focus(NULL, NULL, 0, 0, time);
 	}
 
-	if (server.cursor_mode == CurPressed && !server.seat->drag &&
-		surface != server.seat->pointer_state.focused_surface &&
-		toplevel_from_wlr_surface(server.seat->pointer_state.focused_surface,
-								  &w, &l) >= 0) {
-		c = w;
-		surface = server.seat->pointer_state.focused_surface;
-		sx = server.cursor->x - (l ? l->scene->node.x : w->geom.x);
-		sy = server.cursor->y - (l ? l->scene->node.y : w->geom.y);
+	if (!grab_active) {
+		/* Find the client under the pointer and send the event along. */
+		node_at_point(server.cursor->x, server.cursor->y, &surface, &c, NULL,
+					  &bar, &sx, &sy);
+
+		/* While a grab owns the pointer the bar under it is not really
+		 * hovered. */
+		{
+			MangoBarDecoration *hover = NULL;
+			if (bar) {
+				double lx = server.cursor->x - bar->scene->node.x;
+				double ly = server.cursor->y - bar->scene->node.y;
+				if (mango_bar_decoration_close_contains(bar, lx, ly))
+					hover = bar;
+			}
+			if (server.group_bar_hover != hover) {
+				if (server.group_bar_hover)
+					mango_bar_decoration_set_close_hover(
+						server.group_bar_hover, false);
+				if (hover)
+					mango_bar_decoration_set_close_hover(hover, true);
+				server.group_bar_hover = hover;
+			}
+		}
+
+		if (server.cursor_mode == CurPressed && !server.seat->drag &&
+			surface != server.seat->pointer_state.focused_surface &&
+			toplevel_from_wlr_surface(
+				server.seat->pointer_state.focused_surface, &w, &l) >= 0) {
+			c = w;
+			surface = server.seat->pointer_state.focused_surface;
+			sx = server.cursor->x - (l ? l->scene->node.x : w->geom.x);
+			sy = server.cursor->y - (l ? l->scene->node.y : w->geom.y);
+		}
 	}
 
 	/* Update drag icon's position */

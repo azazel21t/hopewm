@@ -1,5 +1,5 @@
 project('hopewm', ['c'],
-  version : '0.19.14',
+  version : '0.20.0',
 )
 
 subdir('protocols')
