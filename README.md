@@ -13,6 +13,10 @@
 
 ---
 
+https://github.com/user-attachments/assets/67489d7b-ec87-44e4-a022-c5f46dd9ece0
+
+*Peer physics in motion: springs, drag fling and dwindle reflows.*
+
 ## What makes hopewm different
 
 hopewm started as a debloated MangoWC and grew its own identity:
