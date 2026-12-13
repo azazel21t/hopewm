@@ -1,7 +1,6 @@
 <div align="center">
   <img src="assets/hopewm-banner.svg" alt="hopewm — a spring-physics wayland compositor" width="720"/>
 
-  <h1>hopewm</h1>
 
   <p>A spring-physics Wayland compositor, built on <a href="https://github.com/DreamMaoMao/mangowc">MangoWC</a>.</p>
 
