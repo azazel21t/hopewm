@@ -1,6 +1,6 @@
 ---
 title: Game Suggestions
-description: Recommended window rules and troubleshooting for games running under mangowm.
+description: Recommended window rules and troubleshooting for games running under hopewm.
 ---
 
 Most game-specific issues can be addressed with [window rules](/wm/window-management/rules#window-rules).
@@ -21,7 +21,7 @@ window_rule=is_floating:0,idle_inhibit_when_focus:1,force_render:1,app_id:WormsR
 
 ## FAQ
 
-### Why is a game slower under mangowm than on X11?
+### Why is a game slower under hopewm than on X11?
 
 Start with the game's built-in VSync option. If it causes poor frame pacing and
 you accept tearing artifacts, enable tearing globally and force it for the game
@@ -69,7 +69,7 @@ env=WLR_SCENE_DISABLE_DIRECT_SCANOUT,1
 ```
 
 Log out and back in after changing it so the environment is applied to the new
-mangowm session. Keep this workaround disabled unless you are affected: direct
+hopewm session. Keep this workaround disabled unless you are affected: direct
 scanout is an important performance optimization. See
 [Environment Variables](/wm/configuration/basics#environment-variables) for
 how `env` entries are loaded.

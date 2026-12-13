@@ -251,7 +251,7 @@ device_rule=type:trackpad,tap_to_click:1
 device_rule=name:ELAN Touchscreen,monitor:HDMI-A-1
 ```
 
-Apply changes with `mmsg dispatch reload_config` or restart mango.
+Apply changes with `mmsg dispatch reload_config` or restart hopewm.
 
 ### Rule Options
 
@@ -283,5 +283,5 @@ the XKB defaults), so a rule like `kb_layout:pt` is not affected by a global
 | Tablet | `map_focus_monitor` | `1` makes the tablet follow the currently focused monitor. Off by default, so a tablet stays unmapped unless `monitor` is also set |
 
 > **Info:** If a rule's keyboard layout fails to compile (e.g. `kb_layout:ru`
-> with `kb_variant:dvorak`), mango logs an error and falls back to the global
+> with `kb_variant:dvorak`), hopewm logs an error and falls back to the global
 > layout instead of crashing.

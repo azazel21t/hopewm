@@ -129,7 +129,7 @@ Tearing allows games to bypass the compositor's VSync for lower latency.
 | `hdr_depth` | `2`| Set the hdr depth for the current display. `0` is Default, `1` is HDR8, `2` is HDR10. |
 
 - you should enable HDR in monitor_rule first, refer to [Monitors — Monitor Rules](/wm/configuration/monitors#monitor-rules)
-- you must set `env=WLR_RENDERER,vulkan` before mango starts.
+- you must set `env=WLR_RENDERER,vulkan` before hopewm starts.
 
 #### for example(must relogin once after setting):
 ```ini
@@ -218,9 +218,9 @@ window_rule=force_tearing:1,title:vkcube
 
 ### Graphics Card Compatibility
 
-> **Warning:** Some graphics cards require setting the `WLR_DRM_NO_ATOMIC` environment variable before mango starts to successfully enable tearing.
+> **Warning:** Some graphics cards require setting the `WLR_DRM_NO_ATOMIC` environment variable before hopewm starts to successfully enable tearing.
 
-Add this to config and relogin mango:
+Add this to config and relogin hopewm:
 ```
 env=WLR_DRM_NO_ATOMIC,1
 ```
@@ -229,14 +229,14 @@ env=WLR_DRM_NO_ATOMIC,1
 
 ## GPU Compatibility
 
-If mango cannot display correctly or shows a black screen, try selecting a specific GPU:
+If hopewm cannot display correctly or shows a black screen, try selecting a specific GPU:
 
 ```bash
 # Use a single GPU
-WLR_DRM_DEVICES=/dev/dri/card1 mango
+WLR_DRM_DEVICES=/dev/dri/card1 hopewm
 
 # Use multiple GPUs
-WLR_DRM_DEVICES=/dev/dri/card0:/dev/dri/card1 mango
+WLR_DRM_DEVICES=/dev/dri/card0:/dev/dri/card1 hopewm
 ```
 
 Some GPUs have compatibility issues with `sync_obj_enable=1` — it may crash apps like `kitty` that use syncobj. Set `env=WLR_DRM_NO_ATOMIC,1` in `config.conf` and relogin to resolve this.

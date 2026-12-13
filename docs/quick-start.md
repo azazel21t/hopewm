@@ -1,52 +1,52 @@
 ---
 title: Quick Start
-description: Basic configuration and first steps with mangowm.
+description: Basic configuration and first steps with hopewm.
 ---
 
-Now that you have mangowm installed, let's get your environment set up.
+Now that you have hopewm installed, let's get your environment set up.
 
 ## Initial Setup
 
 1. **Create Configuration Directory**
 
-   mangowm looks for configuration files in `~/.config/mango/`.
+   hopewm looks for configuration files in `~/.config/hopewm/`.
 
    ```bash
-   mkdir -p ~/.config/mango
+   mkdir -p ~/.config/hopewm
    ```
 
 2. **Copy Default Config**
 
-   A default configuration file is provided at `/etc/mango/config.conf`. Copy it to your local directory to start customizing.
+   A default configuration file is provided at `/etc/hopewm/config.conf`. Copy it to your local directory to start customizing.
 
    ```bash
-   cp /etc/mango/config.conf ~/.config/mango/config.conf
+   cp /etc/hopewm/config.conf ~/.config/hopewm/config.conf
    ```
 
-3. **Launch mangowm**
+3. **Launch hopewm**
 
    You can now start the compositor from your TTY.
 
    ```bash
-   mango
+   hopewm
    ```
 
    Optional: To specify a custom config file path:
 
    ```bash
-   mango -c /path/to/your/config.conf
+   hopewm -c /path/to/your/config.conf
    ```
 
 ## Essential Keybindings
 
-mangowm uses the following keybinds by default:
+hopewm uses the following keybinds by default:
 
 | Key Combination | Action |
 | :--- | :--- |
 | `Alt` + `Return` | Open Terminal (defaults to `foot`) |
 | `Alt` + `Space` | Open Launcher (defaults to `rofi`) |
 | `Alt` + `Q` | Close (Kill) the active window |
-| `Super` + `M` | Quit mangowm |
+| `Super` + `M` | Quit hopewm |
 | `Super` + `F` | Toggle Fullscreen |
 | `Alt` + `Arrow Keys` | Move focus (Left, Right, Up, Down) |
 | `Ctrl` + `1-9` | Switch to Tag 1-9 |
@@ -73,15 +73,15 @@ To get a fully functional desktop experience, we recommend installing the follow
 
 ## Example Configuration
 
-Check out the [example configuration](https://github.com/DreamMaoMao/mango-config) by the creator of mangowm, including complete setups for mangowm, Waybar, Rofi, and more.
+Check out the [example configuration](https://github.com/azazel21t/hopewm) by the creator of hopewm, including complete setups for hopewm, Waybar, Rofi, and more.
 
 ```bash
-git clone https://github.com/DreamMaoMao/mango-config.git ~/.config/mango
+git clone https://github.com/azazel21t/hopewm.git ~/.config/hopewm
 ```
 
 ## Next Steps
 
-Now that you are up and running, dive deeper into customizing mangowm:
+Now that you are up and running, dive deeper into customizing hopewm:
 
 - [Configure Monitors](/wm/configuration/monitors) — Set up resolution, scaling, and multi-monitor layouts.
 - [Window Rules](/wm/window-management/rules#window-rules) — Define how specific applications should behave.

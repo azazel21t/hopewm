@@ -1,41 +1,41 @@
 ---
 title: Installation
-description: Install mangowm on AerynOS, Arch, Fedora, Gentoo, Guix System, NixOS, PikaOS, or build from source.
+description: Install hopewm on AerynOS, Arch, Fedora, Gentoo, Guix System, NixOS, PikaOS, or build from source.
 ---
 
 ## Package Installation
 
-mangowm is available as a pre-built package on several distributions. Choose your distribution below.
+hopewm is available as a pre-built package on several distributions. Choose your distribution below.
 
 ---
 
 ### AerynOS
 
-mangowm is available in the **AerynOS package repository**.
+hopewm is available in the **AerynOS package repository**.
 
 You can install it using the `moss` package manager:
 
 ```bash
-sudo moss install mangowm
+sudo moss install hopewm
 ```
-* The Default config will be located at `/usr/share/defaults/mango`.
+* The Default config will be located at `/usr/share/defaults/hopewm`.
 
 ---
 
 ### Arch Linux
 
-mangowm is available in the **Arch Package repository** and the **Arch User Repository (AUR)**.
+hopewm is available in the **Arch Package repository** and the **Arch User Repository (AUR)**.
 
 You can install it using the `pacman` package manager:
 
 ```bash
-sudo pacman -S mangowm
+sudo pacman -S hopewm
 ```
 
 You can also install it using an AUR helper like `yay` or `paru`:
 
 ```bash
-yay -S mangowm-git
+yay -S hopewm-git
 ```
 
 > **Tip:** This package pulls the latest git version, ensuring you have the newest features and fixes.
@@ -55,7 +55,7 @@ dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$
 Then, install the package:
 
 ```bash
-dnf install mangowm
+dnf install hopewm
 ```
 
 ---
@@ -75,11 +75,11 @@ The package is hosted in the community-maintained **GURU** repository.
 2. **Unmask packages**
    Add the required packages to your `package.accept_keywords` file:
    - `gui-libs/scenefx`
-   - `gui-wm/mangowm`
+   - `gui-wm/hopewm`
 
-3. **Install mango**
+3. **Install hopewm**
    ```bash
-   emerge --ask --verbose gui-wm/mangowm
+   emerge --ask --verbose gui-wm/hopewm
    ```
 
 ---
@@ -88,31 +88,31 @@ The package is hosted in the community-maintained **GURU** repository.
 
 The package definition is described in the source repository.
 
-1. **Add mango channel**
+1. **Add hopewm channel**
    Add to `$HOME/.config/guix/channels.scm`:
 
    ```scheme
    (cons (channel
-           (name 'mangowm)
-           (url "https://github.com/mangowm/mango.git")
+           (name 'hopewm)
+           (url "https://github.com/hopewm/hopewm.git")
            (branch "main"))
          %default-channels)
    ```
 
 2. **Install**
-   After running `guix pull`, you can install mangowm:
+   After running `guix pull`, you can install hopewm:
 
    ```bash
-   guix install mangowm
+   guix install hopewm
    ```
 
-   Or add it to your system configuration using the mangowm module:
+   Or add it to your system configuration using the hopewm module:
 
    ```scheme
-   (use-modules (mangowm))
+   (use-modules (hopewm))
 
    (packages (cons*
-               mangowm-git
+               hopewm-git
                ... ;; Other packages
                %base-packages))
    ```
@@ -132,8 +132,8 @@ The repository provides a Flake with a NixOS module.
    {
      inputs = {
        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-       mangowm = {
-         url = "github:mangowm/mango";
+       hopewm = {
+         url = "github:hopewm/hopewm";
          inputs.nixpkgs.follows = "nixpkgs";
        };
        # other inputs ...
@@ -149,7 +149,7 @@ The repository provides a Flake with a NixOS module.
    # configuration.nix (or any other file that you import)
    {inputs, ...}: {
      imports = [
-       inputs.mangowm.nixosModules.mango
+       inputs.hopewm.nixosModules.hopewm
        # .. other imports ...
      ];
 
@@ -164,13 +164,13 @@ The repository provides a Flake with a NixOS module.
    {
      # ...
 
-     outputs = { self, nixpkgs, mangowm, ...}@inputs: let
+     outputs = { self, nixpkgs, hopewm, ...}@inputs: let
        inherit (nixpkgs) lib;
        # ...
      in {
        nixosConfigurations.YourHostName = lib.nixosSystem {
          modules = [
-           mangowm.nixosModules.mango # or inputs.mangowm.nixosModules.mango
+           hopewm.nixosModules.hopewm # or inputs.hopewm.nixosModules.hopewm
            # other imports ...
          ];
        };
@@ -183,11 +183,11 @@ The repository provides a Flake with a NixOS module.
    ```nix
    # configuration.nix (or any other file that you import)
    {
-     programs.mango.enable = true;
+     programs.hopewm.enable = true;
    }
    ```
 
-4. **Start mango on login**
+4. **Start hopewm on login**
 
    The following are common examples. Refer to the official NixOS documentation for full configuration options.
 
@@ -198,22 +198,22 @@ The repository provides a Flake with a NixOS module.
      enable = true;
      settings = {
        initial_session = {
-         command = "mango";
+         command = "hopewm";
          user = "your-username"; # auto-login on first start, no password required
        };
        default_session = {
-         command = "${pkgs.greetd.tuigreet}/bin/tuigreet --cmd mango";
+         command = "${pkgs.greetd.tuigreet}/bin/tuigreet --cmd hopewm";
          user = "greeter";
        };
      };
    };
    ```
 
-   **Option B — Display manager autologin:** Autologin via an existing display manager (e.g. SDDM, GDM). [`addLoginEntry`](/wm/nix-options#addloginentry) (default: `true`) automatically registers mango as a session.
+   **Option B — Display manager autologin:** Autologin via an existing display manager (e.g. SDDM, GDM). [`addLoginEntry`](/wm/nix-options#addloginentry) (default: `true`) automatically registers hopewm as a session.
 
    ```nix
    services.displayManager = {
-     defaultSession = "mango"; # derived from mango.desktop filename
+     defaultSession = "hopewm"; # derived from hopewm.desktop filename
      autoLogin = {
        enable = true;
        user = "your-username";
@@ -221,7 +221,7 @@ The repository provides a Flake with a NixOS module.
    };
    ```
 
-   **Option C — getty autologin:** No login screen, boots directly into mango on TTY1.
+   **Option C — getty autologin:** No login screen, boots directly into hopewm on TTY1.
 
    For bash/zsh:
 
@@ -229,7 +229,7 @@ The repository provides a Flake with a NixOS module.
    services.getty.autologinUser = "your-username";
 
    environment.loginShellInit = ''
-     [ "$(tty)" = /dev/tty1 ] && exec mango
+     [ "$(tty)" = /dev/tty1 ] && exec hopewm
    '';
    ```
 
@@ -240,7 +240,7 @@ The repository provides a Flake with a NixOS module.
 
    programs.fish.loginShellInit = ''
      if test (tty) = /dev/tty1
-         exec mango
+         exec hopewm
      end
    '';
    ```
@@ -253,19 +253,19 @@ The repository provides a Flake with a NixOS module.
 
 ### PikaOS
 
-mangowm is available in the **PikaOS package repository**.
+hopewm is available in the **PikaOS package repository**.
 
 You can install it using the `pikman` package manager:
 
 ```bash
-pikman install mangowm
+pikman install hopewm
 ```
 
 ---
 
 ### Void Linux
 
-MangoWM is available as `mangowc` in the standard **Void Repository**.
+hopewm is available as `mangowc` in the standard **Void Repository**.
 
 You can install it using the `xbps` package manager:
 
@@ -277,7 +277,7 @@ xbps-install mangowc
 
 ## Building from Source
 
-If your distribution isn't listed above, or you want the latest unreleased changes, you can build mangowm from source.
+If your distribution isn't listed above, or you want the latest unreleased changes, you can build hopewm from source.
 
 > **Info:** Ensure the following dependencies are installed before proceeding:
 >
@@ -319,11 +319,11 @@ You will need to build `wlroots` and `scenefx` manually as well.
    sudo ninja -C build install
    ```
 
-3. **Build mangowm**
+3. **Build hopewm**
    Finally, compile the compositor itself.
    ```bash
-   git clone https://github.com/mangowm/mango.git
-   cd mango
+   git clone https://github.com/hopewm/hopewm.git
+   cd hopewm
    meson setup build -Dprefix=/usr
    sudo ninja -C build install
    ```

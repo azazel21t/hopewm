@@ -3,7 +3,7 @@ title: TOML Conversion
 description: How each conf construct is written in TOML.
 ---
 
-mangowm reads `.conf` and `.toml` with the same option names and values; only
+hopewm reads `.conf` and `.toml` with the same option names and values; only
 the syntax differs. This page only explains how to move a conf file to TOML, not
 what each option does — see the other configuration pages for that.
 
@@ -12,7 +12,7 @@ another extension is sniffed (a leading `[` means TOML). A `source`d file is
 parsed with the reader that matches its own extension, so the two can be mixed.
 
 > **Reference example:** a complete, working TOML config lives in the
-> [`mango-config` `toml` branch](https://github.com/DreamMaoMao/mango-config/tree/toml).
+> [`hopewm-config` `toml` branch](https://github.com/azazel21t/hopewm/tree/toml).
 
 ## How conf maps to TOML
 

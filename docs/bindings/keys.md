@@ -200,7 +200,7 @@ It is formed by tag numbers `1`–`9`, optionally combined with `|`.
 | `spawn_on_empty` | `cmd, tagmask` | Open command on empty tag.Accepts a cmd string and [tagmask](/wm/bindings/keys#tag-mask-format) |
 | `reload_config` | - | Hot-reload configuration. Does not support keybind conflict (`c` flag). |
 | `load_config_file` | `file path` | Load configuration from the specified file. Empty path resets to default config location. Does not support keybind conflict (`c` flag). |
-| `quit` | - | Exit mangowm. |
+| `quit` | - | Exit hopewm. |
 | `toggleoverview` | `[1]` | Toggle overview mode. Passing `1` only shows the current tagset's windows in the overview instead of all tags. |
 | `enteroverview` | - | Enter overview mode. |
 | `leaveoverview` | - | Leave overview mode. |

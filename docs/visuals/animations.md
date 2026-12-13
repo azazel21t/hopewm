@@ -5,7 +5,7 @@ description: Configure smooth transitions for windows and layers.
 
 ## Enabling Animations
 
-mangowm supports animations for both standard windows and layer shell surfaces (like bars and notifications).
+hopewm supports animations for both standard windows and layer shell surfaces (like bars and notifications).
 
 ```ini
 animations=1
@@ -89,7 +89,26 @@ Named easings include `linear`, `easein`, `easeout`, `easeinout`,
 `easeinelastic`/`easeoutelastic`/`easeinoutelastic`,
 `easeinbounce`/`easeoutbounce`/`easeinoutbounce`, and `snappy`.
 
-You can visualize and generate curve values using online tools like [cssportal.com](https://www.cssportal.com/css-cubic-bezier-generator/) or [easings.net](https://easings.net).
+### Spring physics (hopewm)
+
+hopewm's curve options also accept the keyword `spring`. Instead of a fixed
+easing curve, the animation integrates a real damped spring per axis, so
+windows overshoot their target slightly and settle back naturally:
+
+```ini
+animation_curve_move=spring
+animation_curve_open=spring
+```
+
+Releasing a floating drag seeds the spring with the pointer's momentum, so a
+flung window coasts into its tile. Spring motion is frame-rate independent and
+a hard cap prevents a misconfigured spring from ever looping forever.
+
+| Setting | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `animation_spring_stiffness` | float | `170` | Spring stiffness; higher is snappier (1–1000) |
+| `animation_spring_damping` | float | `20` | Spring damping; lower bounces more (1–200). Default ≈ 0.77 damping ratio |
+| `physics_fling` | 0/1 | `1` | Seed the spring with drag-release momentum |
 
 | Setting | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
