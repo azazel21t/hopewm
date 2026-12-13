@@ -1470,10 +1470,11 @@ void client_animation_next_tick(Client *c) {
 												 -8.0, 8.0)
 										 : 0.0;
 			if (type == MOVE) {
-				/* Terminals reflow their prompt on every size change;
-				 * spring the position only and snap the size to its
-				 * target so a resize release is a single resize. */
-				c->animation.spring_s = 1.0;
+				/* Position gets the spring (with fling); size follows a
+				 * monotonic ease-out below: reflowing neighbors glide
+				 * like a bezier curve, but never overshoot, so terminal
+				 * reflows only move forward. */
+				c->animation.spring_s = 0.0;
 				c->animation.spring_vs = 0.0;
 			} else {
 				c->animation.spring_s =
@@ -1492,9 +1493,15 @@ void client_animation_next_tick(Client *c) {
 							  dt);
 		animation_spring_step(&c->animation.spring_y, &c->animation.spring_vy,
 							  dt);
-		if (type != MOVE)
+		if (type == MOVE) {
+			/* Exponential ease-out for size: smooth like a bezier but
+			 * strictly monotonic (no overshoot into a second reflow). */
+			double tp = animation_passed < 1.0 ? animation_passed : 1.0;
+			c->animation.spring_s = 1.0 - exp(-4.0 * tp);
+		} else {
 			animation_spring_step(&c->animation.spring_s,
 								  &c->animation.spring_vs, dt);
+		}
 		factor_x = c->animation.spring_x;
 		factor_y = c->animation.spring_y;
 		factor = c->animation.spring_s;
